@@ -6,10 +6,10 @@
 
 ```sh
 cd /Users/mac/Documents/Codex/2026-10-05/w-z-a
-./backend/run.sh
+sh backend/run.sh
 ```
 
-打开 <http://127.0.0.1:8000> 操作测试页；<http://127.0.0.1:8000/docs> 查看 OpenAPI 接口。测试页无需 CDN；Swagger 文档页的样式/脚本需要网络。结束服务使用 Ctrl-C。端口占用时可用 `CAPSTONE_PORT=8001 ./backend/run.sh`。
+打开 <http://127.0.0.1:8000> 操作测试页；<http://127.0.0.1:8000/docs> 查看 OpenAPI 接口。测试页无需 CDN；Swagger 文档页的样式/脚本需要网络。结束服务使用 Ctrl-C。端口占用时可用 `CAPSTONE_PORT=8001 sh backend/run.sh`。
 
 已安装独立 Python 3.12 虚拟环境。其他电脑需要 Python 3.12、原始数据文件，并执行：
 
@@ -17,7 +17,7 @@ cd /Users/mac/Documents/Codex/2026-10-05/w-z-a
 python3.12 -m venv backend/.venv
 backend/.venv/bin/pip install -r backend/requirements.lock
 backend/.venv/bin/python backend/scripts/build_snapshot.py
-./backend/run.sh
+sh backend/run.sh
 ```
 
 `requirements.lock` 固定本次验证过的全部依赖。开发测试：
