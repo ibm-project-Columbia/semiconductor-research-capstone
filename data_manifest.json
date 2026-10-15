@@ -69,9 +69,11 @@
     },
     {
       "path": "backend/README.md",
-      "bytes": 7476,
-      "sha256": "cd390d85d4f9ad9c762dfedc479e435051e90b060fbe8f2705fa352cbf962e3d",
-      "storage": "repository"
+      "bytes": 7479,
+      "sha256": "552c93a7748c02fbc16e126ddaee479a5f9d779ca5713bedbf061b7a61e53daa",
+      "storage": "repository",
+      "original_source_sha256": "cd390d85d4f9ad9c762dfedc479e435051e90b060fbe8f2705fa352cbf962e3d",
+      "packaging_change": "Use sh backend/run.sh because GitHub web uploads do not preserve executable mode."
     },
     {
       "path": "backend/app/__init__.py",
