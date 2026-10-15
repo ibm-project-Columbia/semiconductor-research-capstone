@@ -1,0 +1,19 @@
+{
+  "validated_on": "2026-10-15",
+  "archive_files_verified": 1150,
+  "archive_sha256": "e1d3a2ced7943d8b1ada942ea0137ff45ce2508c624f99f45039134e7cc7f70f",
+  "archive_volumes": 11,
+  "source_files_preserved": 1309,
+  "backend_rebuilt_snapshot_id": "sec-2026-10-05-f34f6e36135c",
+  "backend_regression_tests": {
+    "passed": 8,
+    "failed": 0,
+    "warning": "Starlette testclient emits an upstream httpx deprecation warning."
+  },
+  "python_syntax_files_checked": 38,
+  "common_secret_patterns_found": 0,
+  "legacy_olist_included": false,
+  "original_eda_mutated": false,
+  "ai_enabled": false,
+  "commercial_certification": false
+}

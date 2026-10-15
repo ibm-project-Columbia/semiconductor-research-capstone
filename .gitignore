@@ -1,0 +1,25 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+backend/data/
+*.original
+# Restored bulky data are already preserved in verified archive volumes.
+outputs/**/documents/
+outputs/**/evidence/
+outputs/**/fresh/
+outputs/**/raw/
+outputs/**/monitor_snapshots/
+outputs/**/monitor_runs/
+outputs/**/price_raw/
+outputs/**/*.sqlite
+outputs/semiconductor_eda/verification/narrative_chunks.jsonl
+outputs/semiconductor_eda/verification/all_fact_versions.csv
+outputs/semiconductor_eda/verification/issuer_ixbrl_facts.csv
+outputs/semiconductor_eda/verification/issuer_vs_sec_checks.csv
+outputs/semiconductor_eda/daily_prices*csv
