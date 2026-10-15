@@ -1,0 +1,74 @@
+from pathlib import Path
+import pandas as pd,json,html
+P=Path(__file__).resolve().parent;s=json.loads((P/'slide3_calculations.json').read_text());m=json.loads((P/'missingness_comparison.json').read_text())
+rows=[
+[1,'Source date','Clarify','EDA report (6 Oct 2026)','Workshop prepared 6 Oct 2026. EDA snapshot: 5 Oct 2026.','The approved EDA cutoff is 5 October; the 6 October monitor did not rebuild it.'],
+[2,'Counts and speaker notes','Required','99 values ... and 69 ... were later revised','99 broader contexts and 69 core-tag contexts contain differing reported values; they are review candidates.','Counts refer to grouped ticker/tag/start/end contexts, not 99 separate error corrections or proven restatements.'],
+[2,'Largest revision example','Clarify','Worked example from the largest revision candidate','A source-confirmed MU inventory reclassification example','MU is not established as the largest candidate. No need to rank candidates by unlike units or scopes.'],
+[2,'Narrative evidence','Clarify','189 failed filings demonstrate explanation has no support','189/692 downloads failed on one mirror route; source coverage remains partial.','A failed route does not prove the source does not exist or that an actual generated claim hallucinated.'],
+[3,'Chart numbers','Verified','25 historical company medians and dashed 0.72 benchmark','Keep the existing numbers. Label the benchmark as the median of 25 company historical medians.','All 25 literal values match to 4-decimal rounding; benchmark 0.7197324880. It is not the median of all 650 rows.'],
+[3,'Level versus change','Required','MU 0.98 ... did inventory get worse?','MU historical median intensity is 0.98x. Current within-company change requires a separate comparison.','A cross-company historical level cannot establish recent deterioration, causal inventory quality or tested predictive relevance.'],
+[3,'Peer claim','Clarify','Business model determines the answer','Business model, fiscal alignment and metric scope are proposed comparison rules to test.','MU vs KLAC/AMAT level proximity does not establish a valid peer group or quantify the effect of peer selection.'],
+[4,'Warn row','Required','Timing: revision candidate flagged; only the pre-cutoff value is used','Timing: MU FY2020 inventory was later reclassified; cutoff-based version selection is planned.','MU has one InventoryNet candidate at 2020-09-03. The date and requested period must make that version difference relevant. The live gate is not implemented.'],
+[4,'Worked Warn example','Suggested','Undated timing warning in an illustrative Micron brief','As of 15 Jan 2021: FY2020 inventory $5.607bn. Later presentation: $5.373bn.','This is a source-backed historical illustration, not a live generated brief. The $234m change is a spare-parts reclassification, not a proven error correction.'],
+[4,'Refusal wording','Clarify','LRCX has no strict capex data','Our normalized panel has 0/26 LRCX strict PP&E capex values. The tool cannot substitute broader productive-asset spending.','Do not imply Lam reports no capital spending. The missing field is a narrowly defined concept in this panel.'],
+[5,'Missingness comparison','Required','147 -> 0 missing core cells','62 -> 0 missing cells across four core fields','The 147 old cells include 85 strict capex gaps and 62 four-field gaps. For all five fields the correct comparison is 147 -> 78.'],
+[5,'Prototype status','Clarify','Research prototype: ready','Data foundation supports a bounded prototype','The backend tools, dated brief and IBM integration are future stages; avoid implying a working prototype exists.'],
+[5,'Licensed data timing','Required','Licensed data comes only after demand is shown','SEC-only discovery can begin now. Confirm permissions before any pilot displays or exports third-party prices/documents.','A deferred purchase does not defer source-use obligations. Public reachability and mirror downloads do not establish commercial rights.'],
+[6,'Platform capabilities','Clarify','Orchestrate routes only to approved tools; one audit record per answer','We will configure approved tools and verify per-answer traces in the IBM tenant.','Tool approval, unified application audit records and hard gate enforcement are application configuration requirements, not automatic guarantees.'],
+[6,'Benchmark design','Clarify','A: LLM alone, B: LLM + gates, C: agents + gates','Give all arms comparable data/retrieval, model, task set and token budget; vary gates and routing explicitly.','Otherwise a C-over-B gain may arise from unequal data access, more tokens or retrieval, rather than multiple agents.'],
+[7,'Buyer classification','Required','The buyer is the team that must approve AI output','Hypothesis: a research/business owner funds the tool; compliance/model risk approve use.','An approver is not necessarily the budget owner or economic buyer. Validate each role in interviews.'],
+[7,'Competitor claim','Required','Neither decides which evidence is allowed','Differentiation to test: explicit fiscal-period, version and metric-scope controls for semiconductor research.','FactSet publicly discusses permissioned data, provenance and governed agent/tool access. The categorical claim about all vendors/search tools is unsupported.'],
+[7,'Demand claim in notes','Required','Many firms ... compliance will not release their answers','We hypothesize some teams need more defensible AI research output; interviews will test this.','No customer discovery evidence in the current project establishes that widespread buying trigger.'],
+[8,'Phase 1 completion','Clarify','Phase 1 DONE: data EDA and validation','Snapshot EDA completed; outstanding scope/version/source reviews remain tracked.','Completion of this work package is not completion of all commercial validation.'],
+[8,'Unfilled target fields','Required','WEEKS [__-__], refusal >= [__]%, citation >= [__]%','Confirm relative weeks and mark proposed targets: >=95% correct gap handling, >=95% supported material claims.','Suggested targets come from the operating plan; they are proposed acceptance criteria, not achieved results. Do not invent a committed deadline.'],
+[8,'Source permissions','Required','Licensed market data only after demand','Licensing decision follows scope. Restrict early discovery to sources and uses already permitted.','Same correction as slide 5.'],
+[9,'Deadline placeholder','Required','Can we get access by [date]?','Can we agree an access date and name the IBM contact today?','The team has not supplied a real committed date. This replacement asks for one without inventing it.'],
+[10,'Architecture status','Verified','Proposed service boundaries, not deployed','Keep proposed status and backend-owned gate boundaries.','The diagram clearly separates inference from numeric/evidence services. Do not call the backend an error-free truth oracle.']]
+pd.DataFrame(rows,columns=['display_slide','item','status','existing','suggested','reason']).to_csv(P/'PPT_review_findings.csv',index=False)
+u0='https://www.sec.gov/Archives/edgar/data/723125/000072312520000082/mu-20200903.htm';u1='https://www.sec.gov/Archives/edgar/data/723125/000072312521000032/mu-20210304.htm';uf='https://insight.factset.com/convincing-is-not-the-same-as-accurate-what-financial-institutions-must-demand-from-ai'
+mu={'ticker':'MU','tag':'InventoryNet','fiscal_end':'2020-09-03','candidate_contexts':1,'source_records':5,'distinct_values':2,'original_value_usd':5607000000,'later_value_usd':5373000000,'difference_usd':-234000000,'difference_relative':-234/5607,'original_observed_SEC_filed':'2020-10-19','later_observed_SEC_filed':'2021-04-01','classification':'source_confirmed_retrospective_spare_parts_reclassification','error_correction_proven':False,'related_FIFO_change':'separate $133m current-period costing-policy effect; do not confuse with $234m retrospective presentation reclassification','original_source':u0,'later_source':u1,'locator':'2020 consolidated balance sheet / 2021 Q2 Inventories note','chosen_as_of_example':'2021-01-15','as_of_inventory_usd':5607000000,'availability_scope':'filing-version illustration; earliest public release not certified','live_gate_implemented':False}
+(P/'MU_inventory_review.json').write_text(json.dumps(mu,indent=2))
+md='''# IBM W4 PPT review and slide-3 calculations
+
+Reviewed 6 October 2026. Slide numbers below follow actual presentation playback order, not internal XML part filenames. Original deck remains a read-only source for this review.
+
+## Main conclusions
+
+- MU is in `revision_candidates_full.csv`: one InventoryNet context, fiscal end 2020-09-03, two values across five records. The underlying difference is a source-confirmed presentation reclassification, not a demonstrated accounting error correction.
+- Slide 3's 25 plotted historical levels match the panel. Historical cross-company levels do not establish recent within-company deterioration.
+- Slide 5's 147 -> 0 claim mixes metric sets. Four-field missingness is 62 -> 0; five-field missingness is 147 -> 78.
+- Warn belongs to display slide 4. Its version rule must be tied to a fiscal period and an as_of date, and marked as a planned gate when describing product behavior.
+
+## MU source confirmation
+
+The 2020 10-K reports USD 5.607bn inventory at 2020-09-03. The 2021 Q2 10-Q presents USD 5.373bn for that same date and explicitly explains a USD 234m retrospective reclassification of equipment spare parts from inventory to other current assets. The amounts reconcile exactly. This is separate from the USD 133m FIFO costing change discussed in the same note. The new comparative value is not evidence that $234m of inventory disappeared in 2020.
+
+Original source: [2020 10-K]('''+u0+'''). Later source: [2021 Q2 10-Q, Inventories note]('''+u1+''').
+
+The local records first show the new inventory value in a filing dated 1 April 2021. This is an observed SEC Company Facts filing date, not a certification of the earliest public disclosure. For an illustrative 15 January 2021 cutoff, the available filing version is USD 5.607bn. Do not apply this warning indiscriminately to every current MU question.
+
+Suggested slide-4 Warn line:
+
+> Timing: MU FY2020 inventory was later reclassified; cutoff-based version selection is planned.
+
+Optional concrete example:
+
+> As of 15 Jan 2021: FY2020 inventory $5.607bn. Later presentation: $5.373bn.
+
+## Slide-3 supplement: historical level versus recent change
+
+'''
+md+=f'MU historical median intensity = {s["MU_historical_median"]:.4f}x across {s["MU_historical_periods"]} fiscal periods ({s["MU_start"]} to {s["MU_end"]}). The comparison line = median of 25 company historical medians = {s["median_of_25_company_historical_medians"]:.4f}x. It is not the pooled median of all 650 observations.\n\n'
+md+='| Metric | 29 May 2025 | 28 May 2026 | YoY change |\n|---|---:|---:|---:|\n| Inventory | USD 8.727bn | USD 8.567bn | -1.8% |\n| Quarterly revenue | USD 9.301bn | USD 41.456bn | +345.7% |\n| Inventory / quarterly revenue | 0.9383x | 0.2067x | -78.0% |\n\n'
+md+='Both revenue figures are reported quarters (starts 2025-02-28 and 2026-02-27), not annual or nine-month cumulative revenue. Revenue source accessions: 0000723125-25-000021 and 0000723125-26-000015. The fiscal-end comparison spans 364 days. Use the approved 5 October 2026 snapshot rather than silently refreshing for this chart.\n\n'
+md+='Formulas: intensity = inventory / quarterly revenue; YoY = latest / prior - 1. The intensity\'s absolute change is -0.7316x. Its -78.0% relative change is not -78.0 percentage points. Identity: (1 + inventory growth) / (1 + revenue growth) - 1 = intensity growth.\n\nSuggested narration: "Micron\'s historical median intensity is high, but that does not mean it recently deteriorated. In the latest comparable fiscal quarter in our snapshot, inventory decreased slightly while revenue increased strongly, and intensity fell from 0.94x to 0.21x. We need to separate levels from changes and inspect the denominator." This descriptive result does not establish causality, efficient inventory management or future returns.\n\n'
+md+='## Missingness correction\n\nThe earlier report\'s use of the term "core" for all 147 cells was imprecise. Old missing cells: revenue 6, inventory 5, operating income 32 and OCF 19 = 62, plus strict capex 85 = 147. Current: four-field gaps 0, strict capex gaps 78. Correct the slide and its speaker notes consistently.\n\n'
+md+='## Detailed slide findings\n\n'
+for slide,item,status,existing,suggested,reason in rows:
+ md+=f'### Slide {slide}: {item} ({status})\n\nExisting: {existing}\n\nSuggested: {suggested}\n\nReason: {reason}\n\n'
+md+='## Competitor evidence\n\nThe assertion that financial vendors and AI search tools do not govern permitted evidence is too broad. FactSet discusses entitlements, provenance and controlled agent/tool access in its own materials. Use a testable, narrower differentiation claim. [FactSet official article]('+uf+').\n\n## Files\n\n`IBM_W4_Slide3_Level_vs_Change_Final.pptx` contains one editable supplementary slide with two native charts. It is not a replacement for the ten-slide source deck. Data: `slide3_MU_level_vs_change.csv`, `slide3_historical_levels_25_companies.csv`, `slide3_MU_fiscal_time_series.csv`; reproducible computation: `calculate_slide3.py`. Review findings: `PPT_review_findings.csv`; original-version proof: `MU_inventory_revision_source_versions.csv`; source-backed classification: `MU_inventory_review.json`. Full-resolution CSV values are preserved; editable chart literals are rounded to eight decimal places for workbook compatibility.\n'
+(P/'IBM_W4_Review.md').write_text(md)
+body='<h1>IBM W4 PPT Review</h1><p>6 October 2026 · Actual playback slide numbers</p><h2>Confirmed corrections</h2><p>MU has one source-confirmed inventory reclassification example. Original slide-3 values match. Four-field missingness is 62 → 0, while five-field missingness is 147 → 78.</p><h2>Historical level versus recent change</h2><p>MU historical intensity median: 0.98x. Latest same-quarter YoY: inventory −1.8%, revenue +345.7%, intensity −78.0% (0.94x → 0.21x).</p><p><a href="IBM_W4_Review.md">Full review, formulas and suggested wording</a></p><h2>Slide-by-slide findings</h2>'+pd.DataFrame(rows,columns=['Slide','Item','Status','Existing','Suggested','Reason']).to_html(index=False)
+(P/'IBM_W4_Review.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px/1.6 system-ui;color:#15223a;margin:32px}table{border-collapse:collapse;font-size:13px}th,td{padding:10px;border:1px solid #ddd;vertical-align:top;text-align:left}th{background:#15223a;color:white}tr:nth-child(even){background:#eef3f7}a{color:#3156d3}</style>'+body+'</html>')
+print('Review created; findings',len(rows))

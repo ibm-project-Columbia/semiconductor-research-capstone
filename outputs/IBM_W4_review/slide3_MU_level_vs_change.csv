@@ -1,0 +1,4 @@
+metric,prior_fiscal_end,latest_fiscal_end,prior_value,latest_value,absolute_change,yoy_change_decimal,unit,formula,snapshot_cutoff
+Inventory,2025-05-29,2026-05-28,8727000000.0,8567000000.0,-160000000.0,-0.01833390626790421,USD,latest / prior - 1,2026-10-05
+Quarterly revenue,2025-05-29,2026-05-28,9301000000.0,41456000000.0,32155000000.0,3.457155144608107,USD,latest / prior - 1,2026-10-05
+Inventory / quarterly revenue,2025-05-29,2026-05-28,0.9382862057843244,0.2066528367425704,-0.731633369041754,-0.7797550092193598,times,latest / prior - 1,2026-10-05

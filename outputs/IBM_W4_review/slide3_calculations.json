@@ -1,0 +1,17 @@
+{
+  "MU_historical_median": 0.9751400557324248,
+  "median_of_25_company_historical_medians": 0.7197324880237312,
+  "MU_historical_periods": 26,
+  "MU_start": "2020-02-27",
+  "MU_end": "2026-05-28",
+  "latest_ratio": 0.2066528367425704,
+  "prior_year_ratio": 0.9382862057843244,
+  "prior_year_fiscal_end": "2025-05-29",
+  "latest_fiscal_end": "2026-05-28",
+  "MU_inventory_yoy": -0.01833390626790421,
+  "MU_revenue_yoy": 3.457155144608107,
+  "MU_ratio_yoy": -0.7797550092193598,
+  "MU_ratio_change_in_times": -0.731633369041754,
+  "snapshot_cutoff": "2026-10-05",
+  "input_sha256": "ef23c16467df7d9a0bf2c84b63f44d8a2fb42fd0f0a872823026d2414094da8b"
+}

@@ -1,0 +1,19 @@
+{
+  "source_sha256": "648cae7f8f50c3fe1ea8b5719ed3ca75f87f2366faf5fbf16f96df42baf7d722",
+  "source_slide_count": 10,
+  "source_native_chart_values_matching": 25,
+  "MU_candidate_contexts": 1,
+  "MU_reclassification_verified": true,
+  "four_field_missingness": [
+    62,
+    0
+  ],
+  "five_field_missingness": [
+    147,
+    78
+  ],
+  "supplement_slide_count": 1,
+  "supplement_native_charts": 2,
+  "source_deck_edited": false,
+  "viewed_in_native_PowerPoint": false
+}
