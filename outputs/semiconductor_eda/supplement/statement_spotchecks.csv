@@ -1,0 +1,4 @@
+ticker,period_end,metric,statement_value_usd,raw_matched_values,pass,source_url,method,scope
+MU,2025-08-28,revenue,37378000000,37378000000,True,https://www.sec.gov/Archives/edgar/data/723125/000072312525000028/mu-20250828.htm,manual comparison against official SEC HTML retrieved through web tool; USD millions converted to USD,"annual source spot-check, not quarterly certification"
+MU,2025-08-28,gross_profit,14873000000,14873000000,True,https://www.sec.gov/Archives/edgar/data/723125/000072312525000028/mu-20250828.htm,manual comparison against official SEC HTML retrieved through web tool; USD millions converted to USD,"annual source spot-check, not quarterly certification"
+MU,2025-08-28,operating_income,9770000000,9770000000,True,https://www.sec.gov/Archives/edgar/data/723125/000072312525000028/mu-20250828.htm,manual comparison against official SEC HTML retrieved through web tool; USD millions converted to USD,"annual source spot-check, not quarterly certification"

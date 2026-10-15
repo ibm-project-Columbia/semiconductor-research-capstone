@@ -1,0 +1,9 @@
+{
+  "enriched_metric_keys_unique": true,
+  "screened_price_keys_unique": true,
+  "current_day_and_null_bar_excluded": true,
+  "filing_denominator_650": true,
+  "sqlite_matches_price_csv": true,
+  "package_crc_passed": true,
+  "commercial_certification": false
+}

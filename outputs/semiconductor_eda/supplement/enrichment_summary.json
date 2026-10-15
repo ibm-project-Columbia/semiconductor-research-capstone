@@ -1,0 +1,15 @@
+{
+  "as_of": "2026-10-05",
+  "revenue_quarters_recovered": 2,
+  "alternative_concept_raw_rows": 283,
+  "observed_core_filing_periods": 650,
+  "four_metric_complete_before": 603,
+  "four_metric_complete_after": 605,
+  "four_metric_complete_rate_observed_filings": 0.9307692307692308,
+  "remaining_missing_metric_cells": 147,
+  "quarantined_price_rows": 1,
+  "current_day_price_rows_excluded": 28,
+  "screened_price_rows": 47467,
+  "commercial_readiness": "NOT_READY",
+  "repair_semantic_validation": "provisional; original statement crosschecks incomplete"
+}

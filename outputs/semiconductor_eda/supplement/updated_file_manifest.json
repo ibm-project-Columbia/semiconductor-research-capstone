@@ -1,0 +1,722 @@
+[
+  {
+    "path": "semiconductor_eda/summary.json",
+    "bytes": 458,
+    "sha256": "e61dc99710ce9b4ae07aeeba1e93721716bc2f051abe75470faf71a002b79e89"
+  },
+  {
+    "path": "semiconductor_eda/enrichment_and_readiness.md",
+    "bytes": 5399,
+    "sha256": "abd9bee1cf41b12a082bd16b92832c596489341ee97d3776970324bd63f1be5c"
+  },
+  {
+    "path": "semiconductor_eda/company_quarter_panel_provisional.csv",
+    "bytes": 155117,
+    "sha256": "74013dce4971995a5189039e24ffac5346594660a3c67a5d3c62246cdff2f037"
+  },
+  {
+    "path": "semiconductor_eda/company_quarter_panel_enriched.csv",
+    "bytes": 154360,
+    "sha256": "8a1b3ed77baad719ad23adc44cf99157debc1281bbe9a393787eb847ecc20fca"
+  },
+  {
+    "path": "semiconductor_eda/daily_prices_screened_research_only.csv",
+    "bytes": 7680227,
+    "sha256": "c445ac34b259ea87a287ef496cc68003bba60b999c55aee337e122f05b79d302"
+  },
+  {
+    "path": "semiconductor_eda/annual_metrics.csv",
+    "bytes": 127346,
+    "sha256": "138afdf4539d836262da9df09ffecde1ae9cc0667e737a0f7ceb5bc79346979d"
+  },
+  {
+    "path": "semiconductor_eda/inventory_to_quarter_revenue.png",
+    "bytes": 109316,
+    "sha256": "3febc7fee5d3165cc6f3a782185f2ba69de6222f34aa880127a3c1711bd07c42"
+  },
+  {
+    "path": "semiconductor_eda/source_manifest.json",
+    "bytes": 6228,
+    "sha256": "3d343fa7ae39f55319905d445b8e77996fb787bd9958a5d4bebd89508eaddd3d"
+  },
+  {
+    "path": "semiconductor_eda/filing_denominator_coverage.csv",
+    "bytes": 1598,
+    "sha256": "3b6f6fbf5964ac522e49c5ff53d5077b85e6fa32b0f116a51ce4e79792f58761"
+  },
+  {
+    "path": "semiconductor_eda/commercial_readiness.csv",
+    "bytes": 1388,
+    "sha256": "8c578e4a514bf2363bde72c08a9dae043d45fbb000a20d0838e2164b167f250c"
+  },
+  {
+    "path": "semiconductor_eda/report.md",
+    "bytes": 13562,
+    "sha256": "1c01bc4419499c35e29044bcea52bf38924000433f330dda9386f953bdaa20f5"
+  },
+  {
+    "path": "semiconductor_eda/quarterly_metrics_enriched_provisional.csv",
+    "bytes": 766449,
+    "sha256": "dc160a9b8c171304bc6556442c52b514db97bdda646f5649d0f540d2aa6bb955"
+  },
+  {
+    "path": "semiconductor_eda/qlib_github_metadata.json",
+    "bytes": 6860,
+    "sha256": "1b41792c422e15d68dbcc0ef3617177ca395a36d0bc58a1c5e638ecf05ac0b0a"
+  },
+  {
+    "path": "semiconductor_eda/edgartools_github_metadata.json",
+    "bytes": 5547,
+    "sha256": "6e1ad6ab43909d48f7783cf19c08a006274f84d7fcfbb6a0139a2bc43d767b5f"
+  },
+  {
+    "path": "semiconductor_eda/qlib_README_reference.md",
+    "bytes": 43014,
+    "sha256": "75f4357305c367c4e52db8006cd057e86577f8028b4d9e4ba403ce346512ee7c"
+  },
+  {
+    "path": "semiconductor_eda/price_quality.csv",
+    "bytes": 2143,
+    "sha256": "d3e3748f7b4a53c702ded6f46846e9c32e35bb14ac2bb84c3c97334ee73ae685"
+  },
+  {
+    "path": "semiconductor_eda/descriptive_company_summary.csv",
+    "bytes": 1480,
+    "sha256": "998271b0668629d1c906a08f6e8ebc4c8ea5719b1896d2293c53e55dcfcd5bf7"
+  },
+  {
+    "path": "semiconductor_eda/gfs_ifrs_separate.csv",
+    "bytes": 24009,
+    "sha256": "edaa59c727509cecf024052f362a984f6dcc33f144a3ecae87936a580e492c15"
+  },
+  {
+    "path": "semiconductor_eda/daily_prices_research_only.csv",
+    "bytes": 5415079,
+    "sha256": "0e5865d9a04a7690a873ac1db31e83a225a3ccd2858667fe355a066aac0e1402"
+  },
+  {
+    "path": "semiconductor_eda/update_report.py",
+    "bytes": 8345,
+    "sha256": "035fd7e0772bcb56962f6e16815fe819eb601ad6e233c5399e5438ef25c7cdfe"
+  },
+  {
+    "path": "semiconductor_eda/remaining_missing_metrics.csv",
+    "bytes": 17888,
+    "sha256": "3d1ad6e90fe11b53650f9037d1d279dfff7864ec98412a0a938badbbee296091"
+  },
+  {
+    "path": "semiconductor_eda/research.sqlite",
+    "bytes": 7639040,
+    "sha256": "6bc6d32bc2d00a02b2c025c7f3c6cb521995dd70b57bfc67886b50eab9a45998"
+  },
+  {
+    "path": "semiconductor_eda/research_sources.py",
+    "bytes": 1870,
+    "sha256": "1d4e8eae24bbe16f9081850ade476d7bbf4f38a878fcf9bbaaa1a956496c038e"
+  },
+  {
+    "path": "semiconductor_eda/reconciliation_samples.csv",
+    "bytes": 781,
+    "sha256": "34b65f8e39791988a00097b37853928344751eb3f3ebb88113755be69490a090"
+  },
+  {
+    "path": "semiconductor_eda/external_source_checks.json",
+    "bytes": 1334,
+    "sha256": "d4bf15ca68fdef1c5464689ebc13333df9ee563aecaf58e9ae84a241859f2763"
+  },
+  {
+    "path": "semiconductor_eda/MU_price_probe.json",
+    "bytes": 183586,
+    "sha256": "d7f0a013d60b64705e418e0448561cdfbab3655a22922b99156927e7b6116705"
+  },
+  {
+    "path": "semiconductor_eda/revision_candidates.csv",
+    "bytes": 7482,
+    "sha256": "f164bfec1366a5a3b2756b8537cc1c88922f376aeb9da1660ac6d160f9109e95"
+  },
+  {
+    "path": "semiconductor_eda/edgartools_README_reference.md",
+    "bytes": 14765,
+    "sha256": "943bb25c120e0d4965e44f1baa5f3afb82423e5cf9b41155eae5901ca3877f57"
+  },
+  {
+    "path": "semiconductor_eda/quarterly_metrics_provisional.csv",
+    "bytes": 747740,
+    "sha256": "35e8742539d97ac1d6bcd24ead18aa58e67ee3af4a8ab7b509a9a0f4725c6028"
+  },
+  {
+    "path": "semiconductor_eda/quarterly_coverage.csv",
+    "bytes": 856,
+    "sha256": "33a0b9b2d2d70307f36d30038dd8a74aec0177521f711840121b94394cc8dedb"
+  },
+  {
+    "path": "semiconductor_eda/validation.json",
+    "bytes": 240,
+    "sha256": "a3fa80e8c435d076cb9d18b519194ea79291d6a4eee25b6a530a392b0265306c"
+  },
+  {
+    "path": "semiconductor_eda/coverage.png",
+    "bytes": 112272,
+    "sha256": "83de9368f2f90ff6ec7786a829add74ea6eaa10fa9d72f6b5834a37c52b2c30c"
+  },
+  {
+    "path": "semiconductor_eda/quality_issues.csv",
+    "bytes": 354,
+    "sha256": "07ea3a29f65f4296f6cef45c66f1d1e326d36bc552e89d597052be3488dbb396"
+  },
+  {
+    "path": "semiconductor_eda/selected_facts_all_versions.csv",
+    "bytes": 1810197,
+    "sha256": "bfda69e4fc9ba5297cd9e29f8b2efc24c7b5ea49646050ba7ac9dd22a5b6e7ca"
+  },
+  {
+    "path": "semiconductor_eda/prices.py",
+    "bytes": 2150,
+    "sha256": "451997998365b9b9949ff059904e3ce4496d88afb02c798f1c09df62155d5134"
+  },
+  {
+    "path": "semiconductor_eda/report.html",
+    "bytes": 19371,
+    "sha256": "66ed5c183b58dc716ec54d08a3fe7fce6807b4adea3355473ecf4cf060e64bdc"
+  },
+  {
+    "path": "semiconductor_eda/supplement.py",
+    "bytes": 7262,
+    "sha256": "0328170827df257f99473c509f7db147a49d20ee7ce63b76a979a43d7383a76f"
+  },
+  {
+    "path": "semiconductor_eda/quality_issues_enriched.csv",
+    "bytes": 477,
+    "sha256": "bd57af318880859d8fbcfd45af9d6e614cf0187d45929562ed56b87004f0fa37"
+  },
+  {
+    "path": "semiconductor_eda/lean_github_metadata.json",
+    "bytes": 6556,
+    "sha256": "caa01d0972826e03a36be455401fb601d78cdadf1de8fdd21aedc5aab9504f62"
+  },
+  {
+    "path": "semiconductor_eda/corporate_actions_research_only.csv",
+    "bytes": 16301,
+    "sha256": "4426a0ce22ccc10d509d1d3e3d656d0dda7f9b54544552c0ddf52efe45044a35"
+  },
+  {
+    "path": "semiconductor_eda/report.py",
+    "bytes": 11991,
+    "sha256": "c4300702dbdd9a77604239dcbc17e65a9c651d2c7c9dfe6247ea868d9dd69e4d"
+  },
+  {
+    "path": "semiconductor_eda/inventory_growth_event_candidates.csv",
+    "bytes": 138678,
+    "sha256": "6c3386559aca9a02f704305c81ce77bc5607b52491b1e0c727fab962592ef589"
+  },
+  {
+    "path": "semiconductor_eda/analyze.py",
+    "bytes": 8751,
+    "sha256": "794c35899be8656810a72d5c0003dbe811bac1062110d0a2862f66da334fcd05"
+  },
+  {
+    "path": "semiconductor_eda/operating_margin.png",
+    "bytes": 114182,
+    "sha256": "046f13e52a7ff23b09d7a28f194aeb67b2d356cd0fd6ecf0d601a1593bbff4d9"
+  },
+  {
+    "path": "semiconductor_eda/supplement/statement_checks.py",
+    "bytes": 1031,
+    "sha256": "ae95083e20e2eeb3a385c6fdd2ef9fea6a482624ff5309c1656097652edf8145"
+  },
+  {
+    "path": "semiconductor_eda/supplement/quarantined_price_rows.csv",
+    "bytes": 76,
+    "sha256": "a58020bc7cb7c88eb69ee8119e82b5e8d9eff1af430bbc88dcf588618e5177fb"
+  },
+  {
+    "path": "semiconductor_eda/supplement/enrichment_summary.json",
+    "bytes": 557,
+    "sha256": "d3cc1af923997fc8ec93132195d5a3670f8096e0ddb2e5523b256710f12d7b9d"
+  },
+  {
+    "path": "semiconductor_eda/supplement/alternative_concepts_not_substituted.csv",
+    "bytes": 43418,
+    "sha256": "34efc30a84afb64dd1707dacd370b74823919a17cf7f50f9eeb34ac104e3e7e7"
+  },
+  {
+    "path": "semiconductor_eda/supplement/statement_spotchecks.csv",
+    "bytes": 978,
+    "sha256": "1ff647f8069a6aa896a013d1973c9bef3057c61f6df9b50d34c7351a8a50e694"
+  },
+  {
+    "path": "semiconductor_eda/supplement/document_check.json",
+    "bytes": 128,
+    "sha256": "09335de4aa0bfcaf1c15558f26d23ab86c0e9cd54ad4dd82a6797ac10cba48cb"
+  },
+  {
+    "path": "semiconductor_eda/supplement/revenue_alias_repairs.csv",
+    "bytes": 763,
+    "sha256": "5b09cc49bc834267c074f9458a59dac91b1fd0fa5099b0eb8c8d7f3d28472eda"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/TXN.json",
+    "bytes": 186904,
+    "sha256": "508ebffd320ed95adb524b8a69b9434371895c48bfd263d0252b10b2701b466a"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/AMKR.json",
+    "bytes": 186882,
+    "sha256": "6f56ba4954a324fc0d8448b25b620028315b64b1a859f174da6bbf76e35a7eb3"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/AMD.json",
+    "bytes": 184579,
+    "sha256": "396daf0fa1df7caadeecc008cdfd4428cc581da9c8ef792a240d7a7bee569992"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/SOXX.json",
+    "bytes": 188341,
+    "sha256": "828b988fbca3512d4f0590dedee232bb6727fa584d6bed84f6388ee64db8c947"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/GFS.json",
+    "bytes": 133335,
+    "sha256": "a5f6b6feaeb62133122e8d43d6740b0b83b39ae4979f00e2c574806c326569df"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/INTC.json",
+    "bytes": 187414,
+    "sha256": "fdcf07a650a78851d227574a80aa0e6a8fe139c86248be7fec494ec787c1b531"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/MCHP.json",
+    "bytes": 182193,
+    "sha256": "597c9c6fc25328031167611d7cec320d44fc1a84e9e40542914baddf6e94173f"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/ACLS.json",
+    "bytes": 179782,
+    "sha256": "d62681af20d17e9af624e6983a524d40c48989fefec6fbcc62549cc0fdd8b4dd"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/SLAB.json",
+    "bytes": 183053,
+    "sha256": "ac1a6eac0194dfb1575ed26d41fc87e2b7c9ffa59851c8f3510cc5b5ea40294e"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/COHU.json",
+    "bytes": 182845,
+    "sha256": "01b9da7be58ae4a5368e8e749bbe943036328546ae2a044067029ce412e7b618"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/MRVL.json",
+    "bytes": 184863,
+    "sha256": "d9c558e15507c24ee77162a727358dac0813323ff22595bed00e201c55210301"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/MU.json",
+    "bytes": 183628,
+    "sha256": "9347c0bb5b8fca1b6fdff4fc2414a516ef1c56ff6e02368ae38ccdf0da57d06d"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/MPWR.json",
+    "bytes": 179356,
+    "sha256": "7acac19e46f70386e5c73dc661bdd523cf16f7b793fb9b9de5734aada51d9cef"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/SWKS.json",
+    "bytes": 184489,
+    "sha256": "9a4f730702d7c5eedcd3331e1b6a476a24dee959f7ba497dcbb34a78e8cbdf58"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/SNDK.json",
+    "bytes": 43243,
+    "sha256": "f66de8085a0ea5203dab15fc6f14ba3baa59dc0b46c3a41c9c7c629f24bb954b"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/ONTO.json",
+    "bytes": 179925,
+    "sha256": "2cf077220153a4575e51473c7c7914fb58db603da5beaa94def2925872c8a79b"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/KLAC.json",
+    "bytes": 187997,
+    "sha256": "5877ca51957c7a76c0fa7bd7edc80980aef3bb6695273ba09445f90739cb180e"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/TER.json",
+    "bytes": 184378,
+    "sha256": "bf6603532ab66d5a44a8b67f28e0aff335da03270f5bbafa2149d3e34371d024"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/LRCX.json",
+    "bytes": 186291,
+    "sha256": "7249e978f30c0b848996e6c244093b9f35f37c1d9e51d64d0558392ddb846b2f"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/QRVO.json",
+    "bytes": 181841,
+    "sha256": "9b8eff2f6caaa0b0d4bf95a47fd893b3384465622da1990d1101dc83374fbad2"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/AMAT.json",
+    "bytes": 185193,
+    "sha256": "a590743bdf5b5d939861071b1645353395f6d2643acfa6a620bd79f90eee1492"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/ADI.json",
+    "bytes": 186797,
+    "sha256": "181ec1636e7fc8ee1499d06fee0e25e7bbb6216799ea76daa12870999433e72f"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/QCOM.json",
+    "bytes": 187274,
+    "sha256": "e7a3ed52d1fb7b1d282574bb1d34dc112f20ed6e51b45873c76e8366ccdcffff"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/ON.json",
+    "bytes": 182239,
+    "sha256": "ab9523f60e21832b91940767583fcb80f82e60d5fffb7f3531cb917a77214808"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/SYNA.json",
+    "bytes": 178777,
+    "sha256": "a4a559be16983539e01e7e13a83fb9288ec577f0a287afa7ecb397a73c7114cc"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/AVGO.json",
+    "bytes": 187660,
+    "sha256": "acaf23e5a9204604bbd51c6112088b418eab9a8ee37f41cd1fd120a768c238ef"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/SPY.json",
+    "bytes": 185949,
+    "sha256": "158401e64da9beb1ab822b13ca5314d1ed5c94b8184592fc5f179b8c998a29ea"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/CRUS.json",
+    "bytes": 179943,
+    "sha256": "6f4ef85924a6a07addeaba822e86940a42e17cfd8860c2d9a5681d2fad3dc1d9"
+  },
+  {
+    "path": "semiconductor_eda/price_raw/NVDA.json",
+    "bytes": 192306,
+    "sha256": "db34f823c82a660f2875deaa932a3a8a8ae26c16c36b8093f9fe422dd432d1c7"
+  },
+  {
+    "path": "semiconductor_data_audit/coverage_report.html",
+    "bytes": 9480,
+    "sha256": "0772466d3bc367aeb9e1a4338ea3496e574a882f2e34e9df3abae6598a6f5df5"
+  },
+  {
+    "path": "semiconductor_data_audit/company_coverage.csv",
+    "bytes": 5394,
+    "sha256": "699f65bc2d4f498ebaca2d15abe38173d8fd85a16e9fd18c5fa0c0a1aa02d874"
+  },
+  {
+    "path": "semiconductor_data_audit/collect.py",
+    "bytes": 4685,
+    "sha256": "ab17d355e3a886d7ac1f1956162e607f7c9724fb380cac1c5a20d035808eef50"
+  },
+  {
+    "path": "semiconductor_data_audit/financial_facts_raw.csv",
+    "bytes": 1250236,
+    "sha256": "1e499eafc1bc06af2b2735632b571ef9fe234e181102a2d21cf8a980152344a4"
+  },
+  {
+    "path": "semiconductor_data_audit/filing_index.csv",
+    "bytes": 112849,
+    "sha256": "0f0bdb576a254b81594bce754acc4d130373d55896fef609048e6e04d7f64b38"
+  },
+  {
+    "path": "semiconductor_data_audit/document_access_probe.json",
+    "bytes": 137,
+    "sha256": "161ef79df0023938154ab47474d40abf07794ecce2950c11a189a8bfc556d66b"
+  },
+  {
+    "path": "semiconductor_data_audit/README.md",
+    "bytes": 5043,
+    "sha256": "9864d8ee32cc735a9b103163c457e68dabb5a848057486d717b6b87ca9b89154"
+  },
+  {
+    "path": "semiconductor_data_audit/audit_summary.json",
+    "bytes": 526,
+    "sha256": "a880289ead4dce851b92720bd5371ca97066f79747967cb52154ca45d4cfaa1c"
+  },
+  {
+    "path": "semiconductor_data_audit/mu_price_probe.txt",
+    "bytes": 796,
+    "sha256": "99472894bef6a582bb8b3aae072e053cc951db0384d551ad2372812ddbba3fde"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/ADI_submissions.json",
+    "bytes": 161414,
+    "sha256": "8127846da2149bad7db19bfa14cc84ba7931a1ba9a2b421155a9a332b5a33fe9"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/MCHP_submissions.json",
+    "bytes": 161687,
+    "sha256": "364157d45cd9ecafccc89ae4da766f2c48efe97be32d8994dd37256ab4b657e1"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/MRVL_companyfacts.json",
+    "bytes": 1329277,
+    "sha256": "2190d7525c2749e96636b0f95376c5f7d73d9cb47a7452b3a94f70e156ec1169"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/LRCX_submissions.json",
+    "bytes": 165188,
+    "sha256": "6fceded57bafb04f3a75bd0f9f49a3820281ed0681744a8163b29b75851ab9a2"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/KLAC_companyfacts.json",
+    "bytes": 4908679,
+    "sha256": "2198d006cb99f6983557cb6747cbcc7802b6c72eef9eacd482840607d97995df"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/MPWR_submissions.json",
+    "bytes": 163299,
+    "sha256": "7f1b344e27a6618e48324d2b7440be067e9d84f3af8b0fea6e26501a9ab5f6a2"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/AMKR_companyfacts.json",
+    "bytes": 3859175,
+    "sha256": "1c9a7192b60eeabd66a3f53489954678db525ef17d2c720bef70aee6b95fd730"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/QRVO_submissions.json",
+    "bytes": 151038,
+    "sha256": "7152106e9a281c56cc58b27c31b2069472e8029e7029c762c36bf5b533b885db"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/LRCX_companyfacts.json",
+    "bytes": 4079758,
+    "sha256": "7ba34e55ee4bb0512afd14805895a554951f4d948ee28e2db41b44f44ad0b1dc"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/ON_submissions.json",
+    "bytes": 147757,
+    "sha256": "db1f43ba1a701b025fcb8888bfc7f57173818d777c22f2208694cb8e6a00f6af"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/AVGO_submissions.json",
+    "bytes": 159933,
+    "sha256": "b3bb8094e6809c7b3c7d2d7f419363b213bfa5071b40adb2bc2534317637f061"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/TER_companyfacts.json",
+    "bytes": 5116469,
+    "sha256": "e63938f59166b737c6c5aec9f42095752ee968c24e9c7f8c2fd4053f51572e41"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/GFS_companyfacts.json",
+    "bytes": 775352,
+    "sha256": "dfd3178b84d1eaa9005b92a85aed221e901b6ebe603ffd1344098196c0c9c00b"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/ON_companyfacts.json",
+    "bytes": 4623403,
+    "sha256": "d9996c2b958223c9b3342fe2733bfefa877d8afc22beb803742ae1ba050fd3dd"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/AMD_submissions.json",
+    "bytes": 162206,
+    "sha256": "9789d97cfb1b41fb58cc5fcebd13cfced084409dc3bbcfb6ca1382304f092493"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/ONTO_submissions.json",
+    "bytes": 160104,
+    "sha256": "b9b8c06164800dacaea0bc7751ceae751a9d1dcfe5aaf240b8c9208a60b4052f"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/GFS_submissions.json",
+    "bytes": 45911,
+    "sha256": "5552a1ed2658b95695e0db130275004d6f4703647a270ec1df2009b68f5d590b"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/SNDK_companyfacts.json",
+    "bytes": 541129,
+    "sha256": "14621de9b1f26289880cbc2f441aa0348da6ed1c3aedcd1a64b1cfaf520531bc"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/CRUS_companyfacts.json",
+    "bytes": 2873572,
+    "sha256": "ab4182ddcb4821b0331d7853e8245cf3fd6ab19f427d0604c25e87fa4fee96c6"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/NVDA_submissions.json",
+    "bytes": 159785,
+    "sha256": "0b3ce6a0cd78c43d69b19b7efb9effcd79d0c6bd4c43606aac84d0f872cc9c73"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/MU_submissions.json",
+    "bytes": 164587,
+    "sha256": "3164701495da663e7f87476f9bcf8898d6dd4ca6a7677dc1ddf5c7a59542c40b"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/NVDA_companyfacts.json",
+    "bytes": 4092966,
+    "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/SYNA_submissions.json",
+    "bytes": 157957,
+    "sha256": "b2c8f9012d22b42bdaed69103dcd3caaf0e6e24f95799c937e6175d7a0f6b640"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/ONTO_companyfacts.json",
+    "bytes": 3180268,
+    "sha256": "179011789e2789effc4665568bbff21dd7c7af9d497081745d0aaf7894e4708f"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/SYNA_companyfacts.json",
+    "bytes": 3074439,
+    "sha256": "5664a9aa1ff673d66ff5373f204c8531a51738596073393aa7ab8ebc445809b3"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/TXN_submissions.json",
+    "bytes": 158375,
+    "sha256": "f41410833c3b1fe551ac1dd38a696782c430e8a71a4b8b780fd38e0f13b7beb3"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/INTC_companyfacts.json",
+    "bytes": 4311809,
+    "sha256": "70056711b8b04d3a27e4a42b6d86e26f85ddaa3d59e480039d66ccfb353eb0b8"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/QCOM_companyfacts.json",
+    "bytes": 4358520,
+    "sha256": "bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/AMAT_submissions.json",
+    "bytes": 159618,
+    "sha256": "3537af51d270b4cd350b09b273583c581ef03e8db22f9655a9cda08a3e53784d"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/INTC_submissions.json",
+    "bytes": 159311,
+    "sha256": "f04f1a2215ca448e8661d5dd6fea91c878168cf6f8edef08c7cab602659c4111"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/MU_companyfacts.json",
+    "bytes": 4084347,
+    "sha256": "a8b088c2111daef36536e53c81fef4c0f01220c64933e126a665b00a9257f882"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/ACLS_submissions.json",
+    "bytes": 160712,
+    "sha256": "b121929bf952b80285e4888cc11f761f3641afba14eefaba98d91522d2501155"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/ADI_companyfacts.json",
+    "bytes": 4435442,
+    "sha256": "f468425da29412efbec29798ecd0f9cc719edd5766d734c5c3fc1092a3fe237c"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/TXN_companyfacts.json",
+    "bytes": 3650054,
+    "sha256": "5ee95bf56949988a4beaf0598e3acb0a012867228760cd9462a1c9e72526446f"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/CRUS_submissions.json",
+    "bytes": 161668,
+    "sha256": "b31c2540f5183c32c6296ddf5f50af3e0028a470f4da9c9f2cda122f4bbce83c"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/QCOM_submissions.json",
+    "bytes": 159530,
+    "sha256": "996cee944eb4104581c31991760bb1aaac103d56d5bedf75d99ada1c0497a39f"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/SNDK_submissions.json",
+    "bytes": 39028,
+    "sha256": "107cdbeefc33f161e9f14c55c650b9ed1dbcc7ace6c435d754d70c01eef485b7"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/SWKS_companyfacts.json",
+    "bytes": 3243173,
+    "sha256": "fe97017d523d23be63ebcc6d002d596ff7e1e00e89944976731ca27b8303c1b8"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/AMKR_submissions.json",
+    "bytes": 158027,
+    "sha256": "8db6dd7340a2218761d3f77b31e86f5c983e4dea7c058e5d58589942e608af26"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/MRVL_submissions.json",
+    "bytes": 133079,
+    "sha256": "4c287f4d0ffa9f32277128e0e2bd40a8cb514ab6bdf6da27999f43600fd1391e"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/ACLS_companyfacts.json",
+    "bytes": 2913052,
+    "sha256": "364bb66e801656832d75c516131b1da07a841f4a884d783a699a39717a0c8ae9"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/COHU_companyfacts.json",
+    "bytes": 3778244,
+    "sha256": "4e32308702cfd7998ed593e3f0e275669e2d01c2b748d1dc86e011d09a5ad360"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/TER_submissions.json",
+    "bytes": 156806,
+    "sha256": "b344237439eca1fdabbee1227e6546476c2f05e9b7013b450272f8ae0a533221"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/AVGO_companyfacts.json",
+    "bytes": 2351559,
+    "sha256": "3bdb6644c12addf1e63c4dc861008d7804fbf3d3f5aa6eb9b97f72c0e89a7adf"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/SLAB_submissions.json",
+    "bytes": 165399,
+    "sha256": "7fa57749629fd5c6eaa2d2e26203b20b482809f4eeffdce79d66fdc147a36959"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/MCHP_companyfacts.json",
+    "bytes": 4312449,
+    "sha256": "e8f8817e99e806f3052c70002d235eaa3eeec2fa0eb661c137dcb7b8f337173a"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/CIK0001045810-submissions-001.json",
+    "bytes": 238944,
+    "sha256": "cba408e22be614c3ca4911fb3ff88e08d669dfc5381579f458283035d584051f"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/SWKS_submissions.json",
+    "bytes": 160344,
+    "sha256": "a2639c3ce52e1ced2f010c4630a4c8a874d27e41805a92c6d90f372da3be3b4d"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/QRVO_companyfacts.json",
+    "bytes": 2624201,
+    "sha256": "077161694facd4d21a7f526a97360591e1a5139f3e8779eb0354e51110c459e8"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/AMAT_companyfacts.json",
+    "bytes": 4552943,
+    "sha256": "65ecfedd5bfd3768d30286b52badee080c655cc8d1077524bdb6ca8928380fa7"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/KLAC_submissions.json",
+    "bytes": 159120,
+    "sha256": "8c04a72fc29c2ed1177f333d34682f200faec4d7add34d38692d0b0362f2a652"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/AMD_companyfacts.json",
+    "bytes": 3672449,
+    "sha256": "21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/MPWR_companyfacts.json",
+    "bytes": 3535560,
+    "sha256": "d113f0b9ecf74dfae04a49933d00e71a4eafe0e40dfc94318f978ceace1d4e92"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/COHU_submissions.json",
+    "bytes": 159379,
+    "sha256": "6a8efa0f52b4c282bf58a294c8d8c3a68a587b5bd1abd72cee565ddf03d610cf"
+  },
+  {
+    "path": "semiconductor_data_audit/raw/SLAB_companyfacts.json",
+    "bytes": 2849860,
+    "sha256": "2813b8f8f0b70db706e91ca45f4293fad626b79097e532a5ca64634ec2559eab"
+  }
+]

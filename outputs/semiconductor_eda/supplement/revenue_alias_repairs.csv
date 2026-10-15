@@ -1,0 +1,3 @@
+ticker,metric,end,filed,accepted,accession,value,method,tag,start,prior_accession,prior_tag,review_status,current_cumulative,previous_cumulative
+NVDA,revenue,2022-01-30,2022-03-18,2022-03-18T00:33:34.000Z,0001045810-22-000036,7643000000,cumulative_difference_revenue_alias_review_required,RevenueFromContractWithCustomerExcludingAssessedTax,2021-11-01,0001045810-21-000163,Revenues,provisional_alias_bridge_not_statement_verified,26914000000,19271000000
+NVDA,revenue,2021-01-31,2021-02-26,2021-02-26T22:03:14.000Z,0001045810-21-000010,5003000000,cumulative_difference_revenue_alias_review_required,RevenueFromContractWithCustomerExcludingAssessedTax,2020-10-26,0001045810-20-000189,Revenues,provisional_alias_bridge_not_statement_verified,16675000000,11672000000
