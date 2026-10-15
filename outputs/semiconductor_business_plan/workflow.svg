@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="480" height="300" preserveAspectRatio="xMinYMin meet" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="480" height="300"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-300)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="5" y="220" width="145" height="65" rx="6" ry="6" style="stroke: rgb(65%,74%,80%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,95%,96%); fill-rule: evenodd;"/>
+			<text x="32.205" y="265" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,530) scale(1,-1)">1. Scope and as_of</text>
+			<text x="38.286649999999995" y="249" style="font-family: Helvetica; font-size: 8.3px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,498) scale(1,-1)">Validate user request</text>
+			<text x="34.13249999999999" y="237" style="font-family: Helvetica; font-size: 8.3px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,474) scale(1,-1)">and permitted snapshot</text>
+			<rect x="167" y="220" width="145" height="65" rx="6" ry="6" style="stroke: rgb(65%,74%,80%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,95%,96%); fill-rule: evenodd;"/>
+			<text x="211.435" y="265" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,530) scale(1,-1)">2. Data gate</text>
+			<text x="210.43755" y="249" style="font-family: Helvetica; font-size: 8.3px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,498) scale(1,-1)">Coverage, units</text>
+			<text x="196.3732" y="237" style="font-family: Helvetica; font-size: 8.3px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,474) scale(1,-1)">and fiscal comparability</text>
+			<rect x="330" y="220" width="145" height="65" rx="6" ry="6" style="stroke: rgb(65%,74%,80%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,95%,96%); fill-rule: evenodd;"/>
+			<text x="359.42" y="265" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,530) scale(1,-1)">3. Specialist tasks</text>
+			<text x="367.7894" y="249" style="font-family: Helvetica; font-size: 8.3px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,498) scale(1,-1)">Metrics + evidence</text>
+			<text x="369.27925" y="237" style="font-family: Helvetica; font-size: 8.3px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,474) scale(1,-1)">optional quant run</text>
+			<rect x="330" y="95" width="145" height="65" rx="6" ry="6" style="stroke: rgb(65%,74%,80%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,95%,96%); fill-rule: evenodd;"/>
+			<text x="367.205" y="140" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,280) scale(1,-1)">4. Hard checks</text>
+			<text x="368.138" y="124" style="font-family: Helvetica; font-size: 8.3px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,248) scale(1,-1)">Numbers, citations</text>
+			<text x="363.29495" y="112" style="font-family: Helvetica; font-size: 8.3px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,224) scale(1,-1)">time and permissions</text>
+			<rect x="167" y="95" width="145" height="65" rx="6" ry="6" style="stroke: rgb(65%,74%,80%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,95%,96%); fill-rule: evenodd;"/>
+			<text x="194.48000000000002" y="140" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,280) scale(1,-1)">5. Reviewable brief</text>
+			<text x="201.10005" y="124" style="font-family: Helvetica; font-size: 8.3px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,248) scale(1,-1)">Sources + limitations</text>
+			<text x="200.97555" y="112" style="font-family: Helvetica; font-size: 8.3px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,224) scale(1,-1)">or scoped abstention</text>
+			<rect x="5" y="95" width="145" height="65" rx="6" ry="6" style="stroke: rgb(65%,74%,80%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,95%,96%); fill-rule: evenodd;"/>
+			<text x="33.32" y="140" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,280) scale(1,-1)">6. Human decision</text>
+			<text x="34.136649999999996" y="124" style="font-family: Helvetica; font-size: 8.3px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,248) scale(1,-1)">Review, edit and export</text>
+			<text x="44.511649999999996" y="112" style="font-family: Helvetica; font-size: 8.3px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,224) scale(1,-1)">feedback retained</text>
+			<path d="M 150,252 L 167,252 Z" style="stroke: rgb(0%,49%,52%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<polygon points="167 252, 160.6969 255.0448, 160.6969 248.9552" style="stroke: rgb(0%,49%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,49%,52%); fill-rule: evenodd;"/>
+			<path d="M 312,252 L 330,252 Z" style="stroke: rgb(0%,49%,52%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<polygon points="330 252, 323.6969 255.0448, 323.6969 248.9552" style="stroke: rgb(0%,49%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,49%,52%); fill-rule: evenodd;"/>
+			<path d="M 402,220 L 402,160 Z" style="stroke: rgb(0%,49%,52%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<polygon points="402 160, 405.0448 166.3031, 398.9552 166.3031" style="stroke: rgb(0%,49%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,49%,52%); fill-rule: evenodd;"/>
+			<path d="M 330,127 L 312,127 Z" style="stroke: rgb(0%,49%,52%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<polygon points="312 127, 318.3031 123.9552, 318.3031 130.0448" style="stroke: rgb(0%,49%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,49%,52%); fill-rule: evenodd;"/>
+			<path d="M 167,127 L 150,127 Z" style="stroke: rgb(0%,49%,52%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<polygon points="150 127, 156.3031 123.9552, 156.3031 130.0448" style="stroke: rgb(0%,49%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,49%,52%); fill-rule: evenodd;"/>
+			<text x="114.68849999999999" y="30" style="font-family: Helvetica; font-size: 9px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,60) scale(1,-1)">No automatic trading orders. No unsupported data substitution.</text>
+		</g>
+	</g>
+</svg>

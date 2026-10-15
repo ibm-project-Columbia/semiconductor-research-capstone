@@ -1,0 +1,15 @@
+{
+  "pdf_pages": 23,
+  "text_checks": "pass",
+  "text_within_page_bounds": "pass",
+  "break_even_arithmetic": "pass",
+  "sections": 21,
+  "vector_diagrams": 2,
+  "editions": [
+    "PDF",
+    "HTML",
+    "Markdown"
+  ],
+  "commercial_assumptions": "explicitly labeled",
+  "live_IBM_connection": "not claimed"
+}
