@@ -1,0 +1,13 @@
+{
+  "as_of": "2026-10-05",
+  "companies_downloaded": 27,
+  "filings": 692,
+  "raw_fact_rows": 9581,
+  "errors": [],
+  "limitations": [
+    "Coverage counts distinct period ends, not validated standalone quarterly observations.",
+    "Metric aliases require manual review; YTD cash flow must be converted to standalone quarters.",
+    "Subsector classification provisional. Current-company universe has survivorship bias.",
+    "Raw filing document URLs collected, bodies not downloaded. Market prices not yet validated."
+  ]
+}
