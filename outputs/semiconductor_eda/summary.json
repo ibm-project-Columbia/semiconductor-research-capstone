@@ -1,0 +1,17 @@
+{
+  "as_of": "2026-10-05",
+  "raw_selected_rows": 13788,
+  "provisional_quarter_metric_rows": 4505,
+  "panel_rows_since_2020": 652,
+  "core_panel_rows": 645,
+  "core_rows_with_four_metrics": 603,
+  "quarter_methods": {
+    "reported_quarter": 2306,
+    "cumulative_difference_mixed_filings": 1529,
+    "reported_instant": 670
+  },
+  "revision_candidate_groups": 97,
+  "quality_flags": 3,
+  "gfs_ifrs_rows_recovered": 194,
+  "gross_profit_fallback_rows": 54
+}

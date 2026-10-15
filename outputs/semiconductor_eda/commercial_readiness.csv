@@ -1,0 +1,13 @@
+gate,status,evidence
+Raw provenance,PASS,SEC accession lineage and file snapshots retained.
+Observed filing denominator,PARTIAL,650 periods from downloaded original filings; full independent fiscal calendar not audited.
+Metric semantic consistency,PARTIAL,Alternative concepts isolated; capex and continuing-operations mappings not certified.
+Original statement validation,PARTIAL,3 Micron annual values matched; sample is insufficient for quarter-panel certification.
+Historical point-in-time correctness,PARTIAL,Filing timestamps retained; mixed-filings Q4 and comparative revisions remain provisional.
+Narrative corpus and citations,FAIL,Web read can verify a statement; bulk persisted narrative corpus still absent.
+Price basic hygiene,PARTIAL,Null bar/current date excluded; independent adjusted-price and corporate-action reconciliation incomplete.
+Price commercial rights,UNVERIFIED,Yahoo download availability does not establish commercial rights.
+Earnings event timing,FAIL,First public earnings-release timestamps not built.
+Universe and corporate lineage,PARTIAL,"Current-company bias, IPOs, spinoffs and Marvell predecessor history unresolved."
+Reproducible research outputs,PASS,"Scripts, CSVs, SQLite and audit history retained."
+Production operations and security,NOT_IMPLEMENTED,"Refresh monitoring, access controls, incident process and operational SLA not implemented."

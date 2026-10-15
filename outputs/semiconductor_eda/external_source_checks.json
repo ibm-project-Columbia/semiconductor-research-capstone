@@ -1,0 +1,47 @@
+[
+  {
+    "name": "edgartools",
+    "url": "https://github.com/dgunning/edgartools",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "default_branch": "main",
+    "pushed_at": "2026-10-05T12:03:48Z",
+    "bytes": 5547
+  },
+  {
+    "name": "qlib",
+    "url": "https://github.com/microsoft/qlib",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "default_branch": "main",
+    "pushed_at": "2026-09-22T05:57:23Z",
+    "bytes": 6860
+  },
+  {
+    "name": "lean",
+    "url": "https://api.github.com/repos/QuantConnect/Lean",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "micron_ir_annual",
+    "url": "https://investors.micron.com/static-files/7a1f8c6f-1ce9-4efe-bc6e-722b6b9c4550",
+    "error": "not PDF"
+  },
+  {
+    "name": "yahoo_mu_chart_probe",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?period1=1577836800&period2=1791244800&interval=1d&events=div%2Csplits",
+    "status": "downloaded_unvalidated",
+    "bars": 1698,
+    "note": "Research probe only; license, adjustments and event alignment not validated."
+  }
+]

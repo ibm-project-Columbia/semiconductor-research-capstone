@@ -1,0 +1,4 @@
+ticker,end,issue,value,resolution,resolution_status
+SNDK,2025-03-28,extreme_operating_margin,-1.1097345132743364,retain and review original statement; no winsorization,open
+NVDA,2021-05-02,revenue_period_gap_days,189.0,missing/inconsistent source quarter; do not interpolate,adjacent_q4_recovered_by_alias_bridge_provisional
+NVDA,2022-05-01,revenue_period_gap_days,182.0,missing/inconsistent source quarter; do not interpolate,adjacent_q4_recovered_by_alias_bridge_provisional

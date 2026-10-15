@@ -1,0 +1,9 @@
+{
+  "unique_price_dates": true,
+  "no_future_price_dates": true,
+  "unique_quarter_metrics": true,
+  "no_future_filed_dates": true,
+  "quarter_metrics_have_filing_lineage": true,
+  "price_ohlc_flags": 1,
+  "not_production_certified": true
+}
