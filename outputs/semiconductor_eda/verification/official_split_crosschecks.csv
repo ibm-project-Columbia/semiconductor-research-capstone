@@ -1,0 +1,8 @@
+ticker,split_trading_date,expected_ratio,vendor_matches,primary_source,evidence_status
+MCHP,2021-10-13,2,True,https://ir.microchip.com/stock-data/stock-split-history,official_web_reference_checked
+KLAC,2026-06-12,10,True,https://ir.kla.com/sec-filings/all-sec-filings/content/0001193125-26-212093/d116682dex991.htm,official_web_reference_checked
+SOXX,2024-03-07,3,True,https://www.ishares.com/us/literature/press-release/stock-split-press-release-2023.pdf,official_web_reference_checked
+NVDA,2021-07-20,4,True,https://investor.nvidia.com/investor-resources/faqs/,official_web_reference_checked
+NVDA,2024-06-10,10,True,https://investor.nvidia.com/files/doc_downloads/2024/06/nvidia-2024-stock-split_faq_investors.pdf,official_web_reference_checked
+AVGO,2024-07-15,10,True,https://investors.broadcom.com/static-files/e90fe911-25c9-47eb-afbe-8e763b71eb64,official_web_reference_checked
+LRCX,2024-10-03,10,True,https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2024-460,official_web_reference_checked

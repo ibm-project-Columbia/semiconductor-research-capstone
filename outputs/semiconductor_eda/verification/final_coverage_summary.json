@@ -1,0 +1,10 @@
+{
+  "manual_source_metric_additions": 14,
+  "core_filing_periods": 650,
+  "four_metric_complete": 650,
+  "five_metric_complete": 572,
+  "remaining_missing_cells": 78,
+  "missing_metric_types": [
+    "capex_strict"
+  ]
+}

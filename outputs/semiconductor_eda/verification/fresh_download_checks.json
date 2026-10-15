@@ -1,0 +1,191 @@
+[
+  {
+    "ticker": "MU",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "a8b088c2111daef36536e53c81fef4c0f01220c64933e126a665b00a9257f882"
+  },
+  {
+    "ticker": "SNDK",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002023554.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "14621de9b1f26289880cbc2f441aa0348da6ed1c3aedcd1a64b1cfaf520531bc"
+  },
+  {
+    "ticker": "NVDA",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff"
+  },
+  {
+    "ticker": "AMD",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "21a29c75076d90fced568785d855fc427a15c7458bc0bb153a9dedd88ad3349e"
+  },
+  {
+    "ticker": "AVGO",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "3bdb6644c12addf1e63c4dc861008d7804fbf3d3f5aa6eb9b97f72c0e89a7adf"
+  },
+  {
+    "ticker": "QCOM",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "bb7a668b9d54074b397cd3ada697e4db1ab09a0f8fd7837ef83cf5345a9728f2"
+  },
+  {
+    "ticker": "MRVL",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001835632.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "2190d7525c2749e96636b0f95376c5f7d73d9cb47a7452b3a94f70e156ec1169"
+  },
+  {
+    "ticker": "MPWR",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001280452.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "d113f0b9ecf74dfae04a49933d00e71a4eafe0e40dfc94318f978ceace1d4e92"
+  },
+  {
+    "ticker": "SWKS",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000004127.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "fe97017d523d23be63ebcc6d002d596ff7e1e00e89944976731ca27b8303c1b8"
+  },
+  {
+    "ticker": "QRVO",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001604778.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "077161694facd4d21a7f526a97360591e1a5139f3e8779eb0354e51110c459e8"
+  },
+  {
+    "ticker": "SLAB",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001038074.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "2813b8f8f0b70db706e91ca45f4293fad626b79097e532a5ca64634ec2559eab"
+  },
+  {
+    "ticker": "SYNA",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000817720.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "5664a9aa1ff673d66ff5373f204c8531a51738596073393aa7ab8ebc445809b3"
+  },
+  {
+    "ticker": "CRUS",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000772406.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "ab4182ddcb4821b0331d7853e8245cf3fd6ab19f427d0604c25e87fa4fee96c6"
+  },
+  {
+    "ticker": "TXN",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097476.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "5ee95bf56949988a4beaf0598e3acb0a012867228760cd9462a1c9e72526446f"
+  },
+  {
+    "ticker": "ADI",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000006281.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "f468425da29412efbec29798ecd0f9cc719edd5766d734c5c3fc1092a3fe237c"
+  },
+  {
+    "ticker": "MCHP",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000827054.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "e8f8817e99e806f3052c70002d235eaa3eeec2fa0eb661c137dcb7b8f337173a"
+  },
+  {
+    "ticker": "ON",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001097864.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "d9996c2b958223c9b3342fe2733bfefa877d8afc22beb803742ae1ba050fd3dd"
+  },
+  {
+    "ticker": "INTC",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000050863.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "70056711b8b04d3a27e4a42b6d86e26f85ddaa3d59e480039d66ccfb353eb0b8"
+  },
+  {
+    "ticker": "GFS",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001709048.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "dfd3178b84d1eaa9005b92a85aed221e901b6ebe603ffd1344098196c0c9c00b"
+  },
+  {
+    "ticker": "AMAT",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "65ecfedd5bfd3768d30286b52badee080c655cc8d1077524bdb6ca8928380fa7"
+  },
+  {
+    "ticker": "LRCX",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000707549.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "7ba34e55ee4bb0512afd14805895a554951f4d948ee28e2db41b44f44ad0b1dc"
+  },
+  {
+    "ticker": "KLAC",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000319201.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "2198d006cb99f6983557cb6747cbcc7802b6c72eef9eacd482840607d97995df"
+  },
+  {
+    "ticker": "TER",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097210.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "e63938f59166b737c6c5aec9f42095752ee968c24e9c7f8c2fd4053f51572e41"
+  },
+  {
+    "ticker": "ONTO",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000704532.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "179011789e2789effc4665568bbff21dd7c7af9d497081745d0aaf7894e4708f"
+  },
+  {
+    "ticker": "ACLS",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001113232.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "364bb66e801656832d75c516131b1da07a841f4a884d783a699a39717a0c8ae9"
+  },
+  {
+    "ticker": "COHU",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000021535.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "4e32308702cfd7998ed593e3f0e275669e2d01c2b748d1dc86e011d09a5ad360"
+  },
+  {
+    "ticker": "AMKR",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001047127.json",
+    "status": "downloaded",
+    "changed": false,
+    "sha256": "1c9a7192b60eeabd66a3f53489954678db525ef17d2c720bef70aee6b95fd730"
+  }
+]

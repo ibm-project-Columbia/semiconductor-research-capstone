@@ -1,0 +1,19 @@
+{
+  "core_filing_periods": 650,
+  "four_metric_complete": 647,
+  "five_metric_complete": 569,
+  "missing_cells": 89,
+  "issuer_sec_context_checks": 172567,
+  "issuer_sec_matches": 172567,
+  "kla_identity_periods": 89,
+  "kla_identity_passes": 89,
+  "cumulative_arithmetic_checks": 1524,
+  "cumulative_arithmetic_passes": 1524,
+  "quarters_by_method": {
+    "reported_quarter": 2286,
+    "cross_document_cumulative_difference": 1507,
+    "reported_instant": 655,
+    "cross_document_cumulative_difference_alias_bridge": 13,
+    "same_document_cumulative_difference": 4
+  }
+}

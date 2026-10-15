@@ -1,0 +1,22 @@
+{
+  "core_periods": 650,
+  "duplicate_company_periods": 0,
+  "negative_revenues": 0,
+  "negative_inventories": 0,
+  "future_filing_rows": 0,
+  "crosscheck_rows": 172567,
+  "crosscheck_passes": 172567,
+  "crosscheck_exceptions": 0,
+  "provisional_period_mapping_rows": 28,
+  "concept_alias_bridge_rows": 12,
+  "quarter_difference_checks": 1524,
+  "arithmetic_failures": 0,
+  "prior_filing_metadata_not_validated_rows": 0,
+  "public_document_files": 506,
+  "document_bytes": 1064244024,
+  "indexed_mirror_unavailable": 189,
+  "narrative_chunks": 21691,
+  "revision_candidate_contexts": 99,
+  "price_rows": 47467,
+  "event_rows": 690
+}

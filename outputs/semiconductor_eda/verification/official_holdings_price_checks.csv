@@ -1,0 +1,17 @@
+Ticker,Price,ticker,close,absolute_difference,within_one_cent,scope,source
+AMD,633.91,AMD,633.9099731445312,2.6855468718167685e-05,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
+INTC,119.33,INTC,119.33000183105467,1.8310546749944479e-06,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
+MU,1074.89,MU,1074.8900146484375,1.4648437399955583e-05,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
+NVDA,233.95,NVDA,233.9499969482422,3.0517578011313162e-06,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
+AVGO,355.14,AVGO,355.1400146484375,1.464843751364242e-05,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
+MRVL,272.29,MRVL,272.2900085449219,8.54492185453637e-06,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
+KLAC,206.89,KLAC,206.88999938964844,6.103515488575795e-07,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
+AMAT,540.04,AMAT,540.0399780273438,2.1972656213620212e-05,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
+LRCX,347.49,LRCX,347.489990234375,9.765625009094947e-06,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
+ADI,417.15,ADI,417.1499938964844,6.1035156022626325e-06,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
+TXN,293.8,TXN,293.79998779296875,1.2207031261368684e-05,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
+QCOM,184.87,QCOM,184.8699951171875,4.8828125045474735e-06,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
+TER,449.04,TER,449.0400085449219,8.54492185453637e-06,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
+MPWR,1439.73,MPWR,1439.72998046875,1.9531250018189894e-05,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
+MCHP,81.32,MCHP,81.31999969482422,3.0517577442878974e-07,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
+ON,84.89,ON,84.88999938964844,6.103515630684342e-07,True,single_date_primary_fund_vendor_price_not_full_history_validation,https://www.ishares.com/us/products/239705/ishares-semiconductor-etf/latest-holdings.csv
