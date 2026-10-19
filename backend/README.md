@@ -88,3 +88,11 @@ curl -X POST http://127.0.0.1:8000/api/v1/brief \
 - `tests/test_api.py`：历史可得性、缺失拒绝、输入验证、运行记录等回归测试。
 
 默认只监听 127.0.0.1，允许 localhost:3000 前端开发跨域。不应直接暴露公网。尚未实现登录/RBAC、租户隔离、生产数据库/迁移、持久任务队列、限流、部署与灾备、商业数据授权和生产监控。JSONL 记录可审阅但不是防篡改审计系统。完整金融口径与历史修订认证、新闻最早公开时间、行情公司行动仍需独立完成，不能因 API 能运行就称数据达到商业级。
+
+## v0.2 更新：研究任务与可选模型角色
+
+新增研究页面：<http://127.0.0.1:8000/research>。固定工作流包含确定性的 Supervisor/Data，以及可选的 FilingEvidence/Fundamental/Quality 模型调用。所有角色可共用一个模型 API。默认仍关闭 AI；不会用测试样例冒充真实模型回答。
+
+新增持久任务状态、输入幂等、受限重试、显式恢复、按快照/模型匹配的检查点、严格原文引用检查和模型返回结构验证。模型角色没有任意执行工具的权限。实现与真实验收边界见 [V02_IMPLEMENTATION.md](docs/V02_IMPLEMENTATION.md)。原 `/api/v1/brief` 继续只跑确定性流程。
+
+运行测试：`cd backend` 后执行 `.venv/bin/python -m pytest -q`；离线合约评测使用 `.venv/bin/python evals/run_contract_eval.py`。离线通过不等于模型准确率通过。IBM/本地模型适配器已实现，当前环境没有进行真实模型推理验收。

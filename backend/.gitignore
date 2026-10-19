@@ -4,3 +4,5 @@ __pycache__/
 data/*.sqlite*
 data/*.jsonl
 .env
+data/*.worker.lock
+evals/live_runs/
