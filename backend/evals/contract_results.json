@@ -1,0 +1,85 @@
+{
+  "evaluated_at_utc": "2026-10-19T03:18:37.253302+00:00",
+  "mode": "synthetic_contract_and_gate_tests",
+  "real_model_calls": 0,
+  "snapshot_id": "sec-2026-10-05-f34f6e36135c",
+  "cases": [
+    {
+      "case": "valid_bounded_flow",
+      "pass": true,
+      "actual_state": "completed",
+      "error_code": null
+    },
+    {
+      "case": "ai_disabled",
+      "pass": true,
+      "actual_state": "waiting_for_model",
+      "error_code": "model_disabled"
+    },
+    {
+      "case": "future_quote",
+      "pass": true,
+      "actual_state": "refused",
+      "error_code": "quote_not_in_eligible_source"
+    },
+    {
+      "case": "invented_metric",
+      "pass": true,
+      "actual_state": "refused",
+      "error_code": "unknown_metric_reference"
+    },
+    {
+      "case": "invented_numeric_narration",
+      "pass": true,
+      "actual_state": "refused",
+      "error_code": "unverified_numeric_narration"
+    },
+    {
+      "case": "unavailable_source",
+      "pass": true,
+      "actual_state": "refused",
+      "error_code": "unknown_evidence_reference"
+    },
+    {
+      "case": "hidden_numeric_field",
+      "pass": true,
+      "actual_state": "refused",
+      "error_code": "model_schema_invalid"
+    },
+    {
+      "case": "unrecognized_review_id",
+      "pass": true,
+      "actual_state": "refused",
+      "error_code": "unknown_review_reference"
+    },
+    {
+      "case": "semantic_reviewer_rejects",
+      "pass": true,
+      "actual_state": "refused",
+      "error_code": "quality_rejected"
+    },
+    {
+      "case": "historical_mu_cutoff",
+      "pass": true,
+      "actual_state": "refused",
+      "error_code": "no_eligible_narrative_evidence"
+    },
+    {
+      "case": "unavailable_period",
+      "pass": true,
+      "actual_state": "refused",
+      "error_code": "no_eligible_financial_data"
+    },
+    {
+      "case": "provider_denies_access",
+      "pass": true,
+      "actual_state": "failed",
+      "error_code": "model_access_denied"
+    }
+  ],
+  "passed": 12,
+  "total": 12,
+  "real_model_reasoning_accuracy": null,
+  "semantic_grounding_accuracy": null,
+  "commercial_readiness_certified": false
+}
