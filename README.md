@@ -2,7 +2,7 @@
 
 IBM capstone research workspace: semiconductor financial-disclosure EDA, source validation, a runnable offline FastAPI backend, and a proposed multi-agent / IBM integration plan.
 
-**Current implementation:** deterministic financial tools and filing evidence retrieval. **Cloud AI and autonomous agents are not enabled.** This is a research prototype, not a commercial-certified financial database or trading system.
+**Current implementation (v0.2):** deterministic financial tools, a persistent bounded research workflow, and optional FilingEvidence / Fundamental / Quality model roles. **AI remains disabled by default; no real model inference has been validated in this environment.** This is a research prototype, not a commercial-certified financial database or trading system.
 
 ## Start here
 
@@ -25,7 +25,7 @@ The latest PPT filename is explicitly identified above. Other decks and earlier 
 Python **3.12** is recommended for the backend. Git access to this private repository is required to clone; no IBM credentials are needed to run the prototype.
 
 ```sh
-git clone https://github.com/fuyuansun1118-byte/semiconductor-research-capstone.git
+git clone https://github.com/ibm-project-Columbia/semiconductor-research-capstone.git
 cd semiconductor-research-capstone
 python3.12 scripts/restore_data.py
 python3.12 -m venv backend/.venv
@@ -34,14 +34,14 @@ backend/.venv/bin/python backend/scripts/build_snapshot.py
 sh backend/run.sh
 ```
 
-Open <http://127.0.0.1:8000> for the API console or <http://127.0.0.1:8000/docs> for OpenAPI. The backend binds only to loopback. Stop with Ctrl-C.
+Open <http://127.0.0.1:8000/research> for the new research workflow, <http://127.0.0.1:8000> for the deterministic API console, or <http://127.0.0.1:8000/docs> for OpenAPI. The backend binds only to loopback. Stop with Ctrl-C.
 
 ```sh
 cd backend
 .venv/bin/python -m pytest -q
 ```
 
-Eight regression tests cover historical MU disclosure versions, cutoff-aware coverage, missing strict capex, provisional peer groups, unsafe search strings, quarter-vs-YTD arithmetic, source dependencies and run-log retrieval. They are a bounded prototype check, not certification of all financial statements.
+The suite currently has 44 passing tests covering financial cutoff rules, model contracts, fabricated evidence, retry/resume, idempotency and provider transport guards. Twelve synthetic contract/gate evaluation cases also pass. No real model accuracy score has been measured.
 
 ## Why data are split into archive volumes
 
@@ -80,10 +80,14 @@ This rebuild writes research outputs and retains original manifest backups. It h
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for proposed versus implemented roles and which APIs are actually required. Multiple agents can share one watsonx.ai endpoint; agent count does not imply API-provider count.
 
+## v0.2 research workflow
+
+See [implementation and acceptance boundaries](backend/docs/V02_IMPLEMENTATION.md), [synthetic evaluation results](backend/evals/contract_results.json) and the [candidate read-only IBM tool contract](backend/docs/ibm_readonly_tools.openapi.json). Research tasks persist in a separate local database; resumable model checkpoints are matched to snapshot, prompt/schema and provider configuration. This remains a local single-worker prototype with human review, not a production service.
+
 ## Next IBM integration
 
 1. Keep financial calculations, cutoff checks and evidence retrieval as controlled Python tools.
-2. Implement a watsonx.ai provider behind `backend/app/providers.py`, with tenant-approved models, timeouts and structured responses.
+2. Validate the optional transport in `backend/app/agent_providers.py` against a tenant-approved chat model; the current adapter tests mock HTTP and do not prove live access or model quality.
 3. Add role-specific tool permissions and orchestration only after the deterministic API contract is stable.
 4. Validate source citations, future-information exclusion, refusal behavior, latency and cost before enabling generated explanations.
 5. Add authentication / RBAC, tenant isolation, deployment, persistent workers and production monitoring before a pilot involving external users.

@@ -1,50 +1,18 @@
-# Proposed agents versus implemented backend
+# v0.2 agent architecture and implementation status
 
-The proposal uses multiple AI roles. The current backend runs a **deterministic workflow**; it has no model inference, autonomous planning, inter-agent conversation or cloud credentials. Role names in a trace do not establish a working multi-agent implementation.
+The software now implements a fixed, bounded research graph with optional model calls. AI remains disabled by default; no IBM or local-model inference was executed during acceptance. Supervisor and Data are deterministic Python roles. FilingEvidence, Fundamental and Quality have distinct prompts and structured contracts and share one configured model provider when enabled. QuantResearch remains disabled.
 
-| Role | Current executable behavior | Future model-assisted behavior |
-|---|---|---|
-| Supervisor | `Service.brief()` calls a fixed sequence | Route supported tasks and combine validated outputs |
-| Data | Cutoff filters, dependency checks, metrics, coverage | Choose approved query tools; cannot change numeric results |
-| Fundamental | Numeric ratios computed in Python | Interpret validated metrics with cited evidence |
-| FilingEvidence | Date-filtered lexical retrieval and source excerpts | Select and summarize relevant passages; treat documents as untrusted data |
-| QuantResearch | Explicitly disabled | Requires a separately validated market-data and backtest pipeline |
-| Quality | Missing-data, comparison and timing rules | Add grounded-claim review; deterministic gates remain authoritative |
+| Role | Implemented behavior |
+|---|---|
+| Supervisor | Explicit ticker/cutoff/focus routing, persistent task lifecycle |
+| Data | Existing cutoff and lineage gates; selected-period financial facts and evidence |
+| FilingEvidence | Optional model selection of exact quotes, followed by deterministic span/ID checks |
+| Fundamental | Optional model interpretation using metric keys; numbers are rendered by code |
+| Quality | Optional model review plus deterministic reference/approval consistency gates |
+| QuantResearch | Not implemented; no price forecast, strategy backtest or execution |
 
-```mermaid
-flowchart LR
-    UI[Frontend / API console] --> API[FastAPI]
-    API --> W[Fixed workflow today]
-    W --> D[Data tools]
-    W --> F[Financial calculations]
-    W --> E[Dated evidence retrieval]
-    D --> G[Deterministic quality gates]
-    F --> G
-    E --> G
-    G --> R[Structured response + citations + run trace]
-    AI[Future: one watsonx.ai provider] -.interpretation only.-> W
-```
+Multiple roles do not require different API providers. The optional `watsonx` and `ollama` adapters implement the same internal completion contract. Tests use an explicitly synthetic fixture that is never offered as a server provider.
 
-## Do agents need different APIs?
+Read the [full implementation, reference projects and limitations](backend/docs/V02_IMPLEMENTATION.md). IBM ADK tool export is a candidate contract; tenant import and deployment have not been validated. Pick one orchestration runtime to own the final deployment.
 
-**No.** Multiple roles can share one model endpoint and authenticated provider client. Their differences are instructions, allowed tools, state, output schemas and evaluation criteria. Separate calls per role can incur separate inference usage even if the endpoint and model are shared.
-
-| Connection | Required now? | Why / when |
-|---|---|---|
-| Local FastAPI and frozen SQLite | Yes, already implemented | Financial and evidence tools |
-| watsonx.ai model endpoint | No; required when AI is enabled | Shared inference provider for role-specific calls |
-| Orchestration runtime | Fixed Python sequence now | Choose a supported framework or Orchestrate later; not both by default |
-| watsonx Orchestrate tenant/API | Only if selected | Register/route tools and operate agents in that tenant |
-| SEC public acquisition | Only when fetching new source data | Cached prototype runs offline; source refresh must be separately reviewed |
-| Licensed market-data service | Not for current financial-query prototype | Needed if a future QuantResearch design requires data not covered by validated cached research files |
-
-## Implementation order
-
-1. Keep the tested API and financial rules stable; connect frontend against its response schema.
-2. Connect **one** tenant-approved model through `app/providers.py`; test one cited explanation end-to-end before adding roles.
-3. Implement role-specific input/output schemas, prompts, tool allowlists, call budgets, retries and timeouts.
-4. Add Supervisor routing and independent Quality review, while keeping numerical and cutoff rules in Python.
-5. Compare fixed-workflow and multi-agent results on identical data, cutoff, questions and model budget; measure whether delegation improves grounded accuracy enough to justify cost/latency.
-6. Enable QuantResearch only after data rights, price adjustments, corporate actions and backtest evaluation are sufficiently validated.
-
-Until those steps are implemented and evaluated, label the delivered software **offline deterministic backend prototype, designed for later multi-agent integration**.
+Before a commercial claim, complete real-model evaluation, authentication, multi-user isolation, production job processing, observability, data rights and independent financial validation. Same-model review and exact quotations cannot certify semantic correctness.
