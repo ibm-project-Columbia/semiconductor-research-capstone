@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from datetime import date
 from pathlib import Path
 from uuid import uuid4
@@ -9,10 +10,21 @@ from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from app.config import DB_PATH,AUDIT_PATH
 from app.models import Envelope,BriefRequest
 from app.service import Service
+from app.agent_providers import provider_from_env
+from app.job_store import JobStore
+from app.research import ResearchRunner
+from app.research_api import research_router
 
-def create_app(db_path=DB_PATH,audit_path=AUDIT_PATH):
+def create_app(db_path=DB_PATH,audit_path=AUDIT_PATH,job_path=None,provider=None):
     service=Service(db_path);lock=threading.Lock();audit_path=Path(audit_path)
-    app=FastAPI(title='Semiconductor Research Backend — offline prototype',version='0.1.0',description='Frozen SEC snapshot. Deterministic tools; cloud AI disabled. Not a production-certified data service.')
+    store=JobStore(job_path or audit_path.parent/'research_jobs.sqlite')
+    runner=ResearchRunner(service,store,provider if provider is not None else provider_from_env())
+    @asynccontextmanager
+    async def lifespan(app):
+        runner.start()
+        try:yield
+        finally:runner.close()
+    app=FastAPI(lifespan=lifespan,title='Semiconductor Research Backend — offline prototype',version='0.2.0',description='Frozen SEC snapshot. Deterministic v1 tools and optional bounded v2 model workflow; AI disabled by default. Research prototype.')
     app.add_middleware(TrustedHostMiddleware,allowed_hosts=['localhost','127.0.0.1','testserver'])
     app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:3000','http://127.0.0.1:3000'],allow_methods=['GET','POST'],allow_headers=['Content-Type'])
     def wrap(result,asof=None,persist=False):
@@ -23,8 +35,12 @@ def create_app(db_path=DB_PATH,audit_path=AUDIT_PATH):
         return envelope
     @app.get('/',include_in_schema=False)
     def index():return FileResponse(Path(__file__).resolve().parents[1]/'static/index.html')
+    @app.get('/research',include_in_schema=False)
+    def research_page():return FileResponse(Path(__file__).resolve().parents[1]/'static/research.html')
+    app.include_router(research_router(service,store,runner))
+    app.state.research_runner=runner
     @app.get('/health')
-    def health():return {'status':'ok','ai_enabled':False,'snapshot_id':service.meta['snapshot_id']}
+    def health():return {'status':'ok','ai_enabled':runner.provider.enabled,'legacy_brief_ai_enabled':False,'snapshot_id':service.meta['snapshot_id']}
     @app.get('/api/v1/snapshot',response_model=Envelope)
     def snapshot():return wrap({'status':'pass','data':service.meta})
     @app.get('/api/v1/companies',response_model=Envelope)

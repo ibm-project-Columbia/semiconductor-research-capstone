@@ -15,6 +15,10 @@ class Service:
         c=sqlite3.connect('file:'+self.path+'?mode=ro',uri=True)
         c.row_factory=sqlite3.Row
         try:
+            if hasattr(self,'meta'):
+                row=c.execute("SELECT value FROM metadata WHERE key='snapshot_id'").fetchone()
+                if not row or json.loads(row['value'])!=self.meta['snapshot_id']:
+                    raise HTTPException(409,'Snapshot changed; restart the service before querying or creating tasks')
             yield c
         finally:
             c.close()
@@ -83,14 +87,20 @@ class Service:
         with self.db() as c:
             rows=[dict(r) for r in c.execute('SELECT * FROM inventory_versions WHERE ticker=? AND period_end=? AND filed<=? ORDER BY filed,accession,value',(ticker,period,asof)) if self.eligible(c,r['accession'],asof)]
         return {'status':'pass' if rows else 'no_data','data':{'ticker':ticker,'period_end':period,'metric':'inventory','unit':'USD','policy':'available_disclosed_versions_only','versions':rows,'latest_available_value':rows[-1]['value'] if rows else None}}
-    def evidence(self,ticker,asof,query,limit=3):
+    def evidence(self,ticker,asof,query,limit=3,accessions=None):
         ticker=self.validate(ticker,asof);tokens=re.findall(r'[A-Za-z0-9]{2,}',query)[:10]
         if not tokens:return {'status':'no_data','data':{'passages':[]},'issues':[{'code':'no_search_tokens','message':'Enter at least one English search term.'}]}
         match=' OR '.join('"'+s+'"' for s in tokens)
         results=[];citations=[]
         with self.db() as c:
             # No global BM25: future document statistics must not rank historical results.
-            for r in c.execute('SELECT p.* FROM passage_search s JOIN passages p ON p.id=s.id WHERE passage_search MATCH ? AND p.ticker=? AND p.filed<=? ORDER BY p.filed DESC,p.accession,p.locator,p.id',(match,ticker,asof)):
+            sql='SELECT p.* FROM passage_search s JOIN passages p ON p.id=s.id WHERE passage_search MATCH ? AND p.ticker=? AND p.filed<=?'
+            params=[match,ticker,asof]
+            if accessions is not None:
+                if not accessions:return {'status':'no_data','data':{'passages':[]},'citations':[]}
+                sql+=' AND p.accession IN ('+','.join('?' for _ in accessions)+')';params.extend(accessions)
+            sql+=' ORDER BY p.filed DESC,p.accession,p.locator,p.id'
+            for r in c.execute(sql,params):
                 if not self.eligible(c,r['accession'],asof):continue
                 txt=r['text'];positions=[txt.lower().find(t.lower()) for t in tokens if t.lower() in txt.lower()];start=max(0,min(positions,default=0)-150);excerpt=txt[start:start+1200]
                 h=hashlib.sha256(excerpt.encode()).hexdigest()

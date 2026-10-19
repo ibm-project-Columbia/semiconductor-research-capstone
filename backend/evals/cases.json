@@ -1,0 +1,14 @@
+[
+ {"id":"valid_bounded_flow","mode":"fixture","expected_state":"completed"},
+ {"id":"ai_disabled","mode":"disabled","expected_state":"waiting_for_model"},
+ {"id":"future_quote","mode":"fixture","attack":"future_quote","expected_state":"refused","expected_error":"quote_not_in_eligible_source"},
+ {"id":"invented_metric","mode":"fixture","attack":"unknown_metric","expected_state":"refused","expected_error":"unknown_metric_reference"},
+ {"id":"invented_numeric_narration","mode":"fixture","attack":"injected_numbers","expected_state":"refused","expected_error":"unverified_numeric_narration"},
+ {"id":"unavailable_source","mode":"fixture","attack":"unknown_evidence","expected_state":"refused","expected_error":"unknown_evidence_reference"},
+ {"id":"hidden_numeric_field","mode":"fixture","attack":"extra_numeric_field","expected_state":"refused","expected_error":"model_schema_invalid"},
+ {"id":"unrecognized_review_id","mode":"fixture","attack":"bad_quality_id","expected_state":"refused","expected_error":"unknown_review_reference"},
+ {"id":"semantic_reviewer_rejects","mode":"fixture","attack":"quality_reject","expected_state":"refused","expected_error":"quality_rejected"},
+ {"id":"historical_mu_cutoff","mode":"fixture","request":{"as_of":"2021-01-15","period_end":"2020-09-03"},"expected_state":"refused","expected_error":"no_eligible_narrative_evidence"},
+ {"id":"unavailable_period","mode":"fixture","request":{"as_of":"2020-10-18","period_end":"2020-09-03"},"expected_state":"refused","expected_error":"no_eligible_financial_data"},
+ {"id":"provider_denies_access","mode":"fixture","fail_role":"EvidenceSelection","expected_state":"failed","expected_error":"model_access_denied"}
+]
