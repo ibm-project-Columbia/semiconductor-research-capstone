@@ -19,7 +19,7 @@ RD-Agent is now available on [GitHub](https://github.com/microsoft/RD-Agent), an
 
 To learn more, please visit the [RD-Agent repository](https://github.com/microsoft/RD-Agent). We have prepared several public demo videos for you:
 
-| Scenario | Demo video (English) | Demo video (中文) |
+| Scenario | Demo video (English) | Demo video (Chinese) |
 | --                      | ------    | ------    |
 | Quant Factor Mining | [YouTube](https://www.youtube.com/watch?v=X4DK2QZKaKY&t=6s) | [YouTube](https://www.youtube.com/watch?v=X4DK2QZKaKY&t=6s) |
 | Quant Factor Mining from reports | [YouTube](https://www.youtube.com/watch?v=ECLTXVcSx-c) | [YouTube](https://www.youtube.com/watch?v=ECLTXVcSx-c) |
@@ -571,8 +571,8 @@ Qlib data are stored in a compact format, which is efficient to be combined into
 
 # Related Reports
 - [Guide To Qlib: Microsoft’s AI Investment Platform](https://analyticsindiamag.com/qlib/)
-- [微软也搞AI量化平台？还是开源的！](https://mp.weixin.qq.com/s/47bP5YwxfTp2uTHjUBzJQQ)
-- [微矿Qlib：业内首个AI量化投资开源平台](https://mp.weixin.qq.com/s/vsJv7lsgjEi-ALYUz4CvtQ)
+- [Microsoft launches an open-source AI quantitative investment platform](https://mp.weixin.qq.com/s/47bP5YwxfTp2uTHjUBzJQQ)
+- [Qlib: an open-source AI quantitative investment platform](https://mp.weixin.qq.com/s/vsJv7lsgjEi-ALYUz4CvtQ)
 
 # Contact Us
 - If you have any issues, please create issue [here](https://github.com/microsoft/qlib/issues/new/choose) or send messages in [gitter](https://gitter.im/Microsoft/qlib).
