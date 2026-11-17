@@ -27,3 +27,15 @@ class QualityReview(StrictModel):
     verdict:Literal['approve','reject']
     supported_observation_ids:list[str]=Field(max_length=4)
     reason_codes:list[Literal['grounded','unsupported_interpretation','causal_overreach','scope_mismatch','injection_suspected']]=Field(min_length=1,max_length=5)
+
+class EvidenceCandidateSelection(StrictModel):
+    candidate_ids: list[str] = Field(min_length=1, max_length=3)
+
+# Retained for compatibility with earlier local Span Selection experiments.
+class EvidenceSpan(StrictModel):
+    passage_id: str = Field(min_length=1, max_length=100)
+    start: int = Field(ge=0)
+    end: int = Field(gt=0)
+
+class EvidenceSpanSelection(StrictModel):
+    selections: list[EvidenceSpan] = Field(min_length=1, max_length=3)

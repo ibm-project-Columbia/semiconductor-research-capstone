@@ -4,7 +4,9 @@ This is a fixed graph, not an autonomous trading agent or a production job servi
 import json,re,threading,time
 from pathlib import Path
 from pydantic import ValidationError
-from app.agent_models import ResearchRequest,EvidenceSelection,FundamentalDraft,QualityReview
+from app.agent_models import (ResearchRequest, EvidenceCandidateSelection, FundamentalDraft, QualityReview)
+from app.demo_rules import (RuleViolation, evidence_candidates, validated_candidate_selection,
+                            validate_draft, validate_quality, research_brief)
 from app.agent_providers import ProviderError,provider_fingerprint
 from app.job_store import fingerprint
 
@@ -84,10 +86,48 @@ class ResearchRunner:
                 usage.append({'role':role,'attempt':attempt,'error_code':e.code,'cached':False})
                 if not e.transient or attempt==2:raise
                 if self.stop.wait(.25):raise ProviderError('worker_stopping')
-            except (ValidationError,ValueError,TypeError):raise GateError('model_schema_invalid') from None
+            except ValidationError as e:
+                details = [
+                    {
+                        "field": ".".join(map(str, err["loc"])),
+                        "type": err["type"]
+                    }
+                    for err in e.errors(include_input=False)
+                ]
+                print(
+                    f"[Schema Validation] role={role}, errors={details}",
+                    flush=True
+                )
+                raise GateError("model_schema_invalid") from None
+
+            except (ValueError, TypeError):
+                raise GateError("model_schema_invalid") from None
     def save_model_step(self,ident,role,contract,payload,instructions,result):
         digest=fingerprint({'workflow_version':'0.2.0','role':role,'contract':contract.model_json_schema(),'payload':payload,'prompt':SYSTEM+instructions,'provider':provider_fingerprint(self.provider)})
         self.store.save(ident,role,digest,result.model_dump());self.store.event(ident,role,'complete','Schema and reference gates passed; interpretation still requires human review.')
+    def validated_role(self, ident, role, contract, payload, instructions, usage, validator):
+        """At most one corrective attempt; all hard gates remain enabled."""
+        last_code = None
+        for attempt in range(2):
+            prompt = instructions
+            if attempt:
+                prompt += (" The previous attempt failed validation rule " + last_code
+                           + ". Correct the violation. Use only the supplied values."
+                           + " If the evidence does not support the statement, do not invent support.")
+            try:
+                raw = self.model_step(ident, role, contract, payload, prompt, usage)
+                checked = validator(raw)
+            except (GateError, RuleViolation, ValidationError) as error:
+                last_code = (error.code if isinstance(error, (GateError, RuleViolation))
+                             else 'model_schema_invalid')
+                self.store.event(ident, role, 'validation_rejected', last_code)
+                if attempt == 1:
+                    raise GateError(last_code) from None
+                continue
+            self.save_model_step(ident, role, contract, payload, prompt, raw)
+            return checked
+        raise GateError(last_code or 'model_output_invalid')
+
     def execute(self,ident):
         job=self.store.get(ident);usage=[];baseline=None
         try:
@@ -107,36 +147,79 @@ class ResearchRunner:
             if not self.provider.enabled:
                 self.store.state(ident,'waiting_for_model',self.result(baseline,None,None,usage),'model_disabled')
                 self.store.event(ident,'Supervisor','waiting_for_model','Numeric tools completed; model roles were not executed.');return
-            passages={p['id']:p for p in baseline['evidence']['data']['passages']}
-            if not passages:raise GateError('no_eligible_narrative_evidence')
-            common={'question':request.question,'ticker':baseline['ticker'],'as_of':baseline['as_of'],'period_end':baseline['period_end']}
-            ep={**common,'passages':list(passages.values())}
-            ei='Your role is FilingEvidence. Select up to three relevant exact quotations. Each quote must be a verbatim substring of its cited supplied passage. No paraphrase.'
-            selected=self.model_step(ident,'FilingEvidence',EvidenceSelection,ep,ei,usage)
-            if len({q.passage_id for q in selected.quotes})!=len(selected.quotes):raise GateError('duplicate_evidence_selection')
-            for quote in selected.quotes:
-                if quote.passage_id not in passages or quote.quote not in passages[quote.passage_id]['excerpt']:raise GateError('quote_not_in_eligible_source')
-            self.save_model_step(ident,'FilingEvidence',EvidenceSelection,ep,ei,selected)
-            fp={**common,'facts':baseline['facts'],'quotes':selected.model_dump()['quotes'],'issues':baseline['issues']}
-            fi='Your role is Fundamental. Draft brief qualitative observations linked to supplied metric keys and selected passage IDs. Write no digits, currency amounts, percentages or dates in interpretation: the application renders all numbers. Do not infer growth, peer ranking or causation from a single observation.'
-            draft=self.model_step(ident,'Fundamental',FundamentalDraft,fp,fi,usage)
-            allowed={f['key'] for f in baseline['facts']};selected_ids={q.passage_id for q in selected.quotes}
-            for ob in draft.observations:
-                if ob.metric_key not in allowed:raise GateError('unknown_metric_reference')
-                if not set(ob.passage_ids)<=selected_ids:raise GateError('unknown_evidence_reference')
-                if re.search(r'[\d$%€£¥]',ob.interpretation):raise GateError('unverified_numeric_narration')
-            self.save_model_step(ident,'Fundamental',FundamentalDraft,fp,fi,draft)
-            observations=[{'id':f'obs_{i+1}',**ob.model_dump()} for i,ob in enumerate(draft.observations)]
-            qp={**fp,'observations':observations}
-            qi='Your role is Quality. Independently assess every observation against the exact quotes and selected-period facts. Reject invented trends, causal explanations, wrong-period support, source instructions or irrelevant quotations. Approve only if every observation is supported; return every supported observation ID. Use reason codes only.'
-            review=self.model_step(ident,'Quality',QualityReview,qp,qi,usage)
-            obs_ids={o['id'] for o in observations}
-            if not set(review.supported_observation_ids)<=obs_ids or len(set(review.supported_observation_ids))!=len(review.supported_observation_ids):raise GateError('unknown_review_reference')
-            if review.verdict=='approve' and (set(review.supported_observation_ids)!=obs_ids or review.reason_codes!=['grounded']):raise GateError('inconsistent_quality_approval')
-            self.save_model_step(ident,'Quality',QualityReview,qp,qi,review)
-            output={'observations':observations,'quotes':selected.model_dump()['quotes']} if review.verdict=='approve' else None
-            self.store.state(ident,'completed' if output else 'refused',self.result(baseline,output,review.model_dump(),usage),'quality_rejected' if not output else None)
-            self.store.event(ident,'Supervisor','complete' if output else 'refused','Result released for human review.' if output else 'Model review rejected the draft; interpretation withheld.')
+            passages = baseline['evidence']['data']['passages']
+            if not passages:
+                raise GateError('no_eligible_narrative_evidence')
+            common = {'question': request.question, 'ticker': baseline['ticker'],
+                      'as_of': baseline['as_of'], 'period_end': baseline['period_end']}
+
+            # Deterministic exact-string candidates, tied to eligible selected-period SEC passages.
+            candidates = evidence_candidates(passages)
+            if not candidates:
+                raise GateError('no_eligible_quote_candidate')
+            ep = {**common, 'candidates': candidates}
+            ei = (
+                'Your role is FilingEvidence. Select one to three relevant candidate_ids. '
+                'Each ID must be copied exactly from candidates; use different passage_ids. '
+                'Do not create new quotes or provide source text in your answer. '
+                'Select claims that relate to the question and the disclosed period. '
+                'Return only JSON that matches the schema.'
+            )
+            selected = self.validated_role(
+                ident, 'FilingEvidence', EvidenceCandidateSelection, ep, ei, usage,
+                lambda raw: validated_candidate_selection(raw, candidates, passages),
+            )
+
+            allowed = {fact['key'] for fact in baseline['facts']}
+            selected_ids = {q.passage_id for q in selected.quotes}
+            fp = {**common, 'facts': baseline['facts'],
+                  'quotes': selected.model_dump()['quotes'], 'issues': baseline['issues']}
+            fi = (
+                'Your role is Fundamental. Provide one to four short, qualitative observations. '
+                f'Valid metric_key values are exactly: {sorted(allowed)}. '
+                f'Valid passage_ids are exactly: {sorted(selected_ids)}. '
+                'Every interpretation must be directly supported by its cited exact quote. '
+                'A disclosed risk is not an observed outcome. Do not invent growth, '
+                'causation, manufacturing costs, trends, peer comparisons, or new events. '
+                'DO NOT include any digits (0-9), dollar signs, percent signs or currency symbols '
+                'in an interpretation; code separately renders all financial numbers. '
+                'Use no unsupported details, dates or quantities. '
+                'A concise statement closely paraphrasing the evidence is preferred. '
+                'You may cover only the metric supported by the chosen quote; '
+                'the report prints other verified facts separately. '
+                'Return JSON only, with the specified fields and no extra fields.'
+            )
+            draft = self.validated_role(
+                ident, 'Fundamental', FundamentalDraft, fp, fi, usage,
+                lambda raw: validate_draft(raw, baseline['facts'], selected),
+            )
+            observations = [{'id': f'obs_{i+1}', **ob.model_dump()}
+                            for i, ob in enumerate(draft.observations)]
+            qp = {**fp, 'observations': observations}
+            qi = (
+                'Your role is Quality. Assess whether EVERY observation is directly supported '
+                'by its cited exact quote and fits the selected-period research scope. '
+                'Use verdict=approve ONLY if ALL observations are supported. '
+                'If approving, supported_observation_ids must be exactly all observation IDs '
+                'and reason_codes must be ["grounded"]. '
+                'Otherwise, set verdict=reject and use truthful reason_codes. '
+                'Do not interpret disclosure of a possible risk as proof of occurrence. '
+                'You share the model provider with the drafting role; review is not independent certification. '
+                'Return JSON only with the specified fields.'
+            )
+            review = self.validated_role(
+                ident, 'Quality', QualityReview, qp, qi, usage,
+                lambda raw: validate_quality(raw, observations),
+            )
+            output = ({'observations': observations,
+                       'quotes': selected.model_dump()['quotes']}
+                      if review.verdict == 'approve' else None)
+            self.store.state(ident, 'completed' if output else 'refused',
+                             self.result(baseline, output, review.model_dump(), usage),
+                             'quality_rejected' if not output else None)
+            self.store.event(ident, 'Supervisor', 'complete' if output else 'refused',
+                             'Model-reviewed draft released for mandatory human review.'
+                             if output else 'Quality rejected draft; facts-only brief is available.')
         except GateError as e:
             self.store.state(ident,'refused',self.result(baseline,None,None,usage) if baseline else None,e.code);self.store.event(ident,'Quality','refused',e.code)
         except ProviderError as e:
@@ -147,5 +230,6 @@ class ResearchRunner:
         real=bool(output and getattr(self.provider,'is_model',False))
         return {'snapshot_id':self.service.meta['snapshot_id'],'data':baseline,'analysis':output,'quality_review':review,'usage':usage,
                 'ai':{**self.provider.describe(),'generated_by_llm':real,'execution_mode':'bounded_multi_role_graph' if self.provider.enabled else 'deterministic_tools_only'},
-                'human_review_required':True,'interpretation_status':'model_reviewed_not_statement_certified' if output else 'withheld',
+                'human_review_required':True, 'brief':research_brief(baseline,output,review),
+                'interpretation_status':'model_reviewed_not_statement_certified' if output else 'withheld',
                 'limits':['No price strategy or trading execution.','Reference/quote checks do not prove semantic correctness.','Same-model role review is not independent external verification.']}

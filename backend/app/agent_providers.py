@@ -40,6 +40,17 @@ class JsonProvider:
                 r=c.post(path,**kwargs)
         except httpx.TimeoutException:raise ProviderError('model_timeout',True) from None
         except httpx.HTTPError:raise ProviderError('model_network_error',True) from None
+        if not 200 <= r.status_code < 300:
+            endpoint = (
+                "watsonx_chat"
+                if "/ml/v1/text/chat" in path
+                else "ibm_iam"
+            )
+            print(
+                f"[IBM API] endpoint={endpoint}, "
+                f"status={r.status_code}",
+                flush=True
+            )
         if r.status_code in (408,429) or r.status_code>=500:raise ProviderError('model_temporary_failure',True)
         if r.status_code in (401,403):raise ProviderError('model_access_denied')
         if not 200<=r.status_code<300:raise ProviderError('model_request_rejected')
