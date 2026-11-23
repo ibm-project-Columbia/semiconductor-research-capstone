@@ -6,6 +6,10 @@ from pathlib import Path
 from pydantic import ValidationError
 from app.agent_models import (ResearchRequest, EvidenceCandidateSelection, FundamentalDraft, QualityReview)
 from app.demo_rules import (RuleViolation, evidence_candidates, validated_candidate_selection,
+                            rank_candidates_by_focus, one_candidate_per_passage,
+                            filter_period_aligned_candidates,
+                            focused_evidence_queries, merge_focused_evidence,
+                            extract_period_basis, qualitative_fundamental_payload,
                             validate_draft, validate_quality, research_brief)
 from app.agent_providers import ProviderError,provider_fingerprint
 from app.job_store import fingerprint
@@ -55,7 +59,20 @@ class ResearchRunner:
         if any(i['code']=='lineage_review_required' and i.get('metric') in required for i in metrics.get('issues',[])):raise GateError('requested_metric_requires_review')
         # Only retrieve evidence from the selected-period source filings, not a later-period narrative.
         accessions=sorted({lin['accession'] for k,lin in metrics['data']['lineage'].items() if k in required})
-        evidence=self.service.evidence(request.ticker,asof,query,limit=5,accessions=accessions)
+        if request.focus in {'revenue', 'profitability'}:
+            # Each query runs through the same Service with the same SEC cutoff and
+            # strictly selected-period accessions; no web/outside retrieval.
+            responses = [self.service.evidence(request.ticker, asof, term,
+                                               limit=5, accessions=accessions)
+                         for term in focused_evidence_queries(request.focus, query)]
+            try:
+                evidence = merge_focused_evidence(responses, request.focus, asof,
+                                                  set(accessions), limit=5)
+            except RuleViolation as e:
+                raise GateError(e.code) from None
+        else:
+            # Inventory remains unchanged (the previously successful demo).
+            evidence=self.service.evidence(request.ticker,asof,query,limit=5,accessions=accessions)
         coverage=self.service.coverage(request.ticker,asof)
         facts=[]
         for key in required:
@@ -63,11 +80,19 @@ class ResearchRunner:
             facts.append({'key':key,'value':metrics['data']['values'][key],'unit':'USD','accession':lin['accession']})
         for key in ratios:
             if key in metrics['data']['ratios']:facts.append({'key':key,'value':metrics['data']['ratios'][key],'unit':'ratio','source':'code_computed'})
+        period_basis = {}
+        if request.focus in {'revenue', 'profitability'}:
+            try:
+                period_basis = extract_period_basis(metrics['data']['lineage'], required,
+                                                    metrics['data']['period_end'])
+            except RuleViolation as e:
+                raise GateError(e.code) from None
         return {'ticker':request.ticker.upper(),'as_of':asof,'period_end':metrics['data']['period_end'],'facts':facts,
+                'period_basis':period_basis,
                 'coverage':coverage['data'],'issues':metrics.get('issues',[]),'citations':metrics['citations'],
                 'evidence':evidence,'version_policy':'first_report','evidence_scope':'selected fiscal-period source filings only'}
     def model_step(self,ident,role,contract,payload,instructions,usage):
-        digest=fingerprint({'workflow_version':'0.2.0','role':role,'contract':contract.model_json_schema(),'payload':payload,'prompt':SYSTEM+instructions,'provider':provider_fingerprint(self.provider)})
+        digest=fingerprint({'workflow_version':'0.3.2','role':role,'contract':contract.model_json_schema(),'payload':payload,'prompt':SYSTEM+instructions,'provider':provider_fingerprint(self.provider)})
         cached=self.store.checkpoint(ident,role,digest)
         if cached is not None:
             self.store.event(ident,role,'reused','Compatible validated model checkpoint reused.');usage.append({'role':role,'cached':True});return contract.model_validate(cached)
@@ -103,7 +128,7 @@ class ResearchRunner:
             except (ValueError, TypeError):
                 raise GateError("model_schema_invalid") from None
     def save_model_step(self,ident,role,contract,payload,instructions,result):
-        digest=fingerprint({'workflow_version':'0.2.0','role':role,'contract':contract.model_json_schema(),'payload':payload,'prompt':SYSTEM+instructions,'provider':provider_fingerprint(self.provider)})
+        digest=fingerprint({'workflow_version':'0.3.2','role':role,'contract':contract.model_json_schema(),'payload':payload,'prompt':SYSTEM+instructions,'provider':provider_fingerprint(self.provider)})
         self.store.save(ident,role,digest,result.model_dump());self.store.event(ident,role,'complete','Schema and reference gates passed; interpretation still requires human review.')
     def validated_role(self, ident, role, contract, payload, instructions, usage, validator):
         """At most one corrective attempt; all hard gates remain enabled."""
@@ -112,8 +137,25 @@ class ResearchRunner:
             prompt = instructions
             if attempt:
                 prompt += (" The previous attempt failed validation rule " + last_code
-                           + ". Correct the violation. Use only the supplied values."
+                           + ". Correct the violation. Use only the supplied evidence."
                            + " If the evidence does not support the statement, do not invent support.")
+                if role == 'FilingEvidence' and last_code == 'duplicate_evidence_selection':
+                    prompt += (
+                        ' Select EXACTLY ONE candidate_id, appearing ONCE in the array. '
+                        'Do not repeat an ID or select another quote from the same passage.'
+                    )
+                if role == 'Fundamental' and last_code == 'unverified_numeric_narration':
+                    prompt += (
+                        ' The interpretation field must be one short QUALITATIVE sentence. '
+                        'Do not copy any financial amount, percentage, date, digit, or currency symbol '
+                        'from the question or quotations into the interpretation. '
+                        'Do not merely delete digits from a quantitative assertion: '
+                        'instead make a genuinely supported qualitative statement. '
+                        'Prefer one observation supported by the clearest quote; '
+                        'do not invent a conclusion to fill the response. '
+                        'Never replace digits with written numbers, verbal shares, '
+                        'or comparisons like majority or similar proportion.'
+                    )
             try:
                 raw = self.model_step(ident, role, contract, payload, prompt, usage)
                 checked = validator(raw)
@@ -137,7 +179,7 @@ class ResearchRunner:
             except Exception:raise GateError('snapshot_unavailable_or_changed') from None
             request=ResearchRequest.model_validate(job['request'])
             self.store.event(ident,'Supervisor','running','Fixed research graph selected; QuantResearch and trading are disabled.')
-            digest=fingerprint({'request':job['request'],'snapshot':job['snapshot_id'],'data_contract':'0.2.0'})
+            digest=fingerprint({'request':job['request'],'snapshot':job['snapshot_id'],'data_contract':'0.3.2'})
             baseline=self.store.checkpoint(ident,'Data',digest)
             if baseline is None:
                 self.store.event(ident,'Data','running','Apply cutoff, fiscal-period, metric and source rules.')
@@ -154,15 +196,41 @@ class ResearchRunner:
                       'as_of': baseline['as_of'], 'period_end': baseline['period_end']}
 
             # Deterministic exact-string candidates, tied to eligible selected-period SEC passages.
-            candidates = evidence_candidates(passages)
+            candidates = evidence_candidates(
+                passages,
+                max_per_passage=14 if request.focus in {'revenue', 'profitability'} else 5,
+                max_total=70 if request.focus in {'revenue', 'profitability'} else 25,
+            )
             if not candidates:
                 raise GateError('no_eligible_quote_candidate')
+            # For revenue/profitability, put thematically relevant candidates first.
+            # This changes presentation order only: the exact-source gates remain unchanged.
+            candidates = rank_candidates_by_focus(candidates, request.focus)
+            if request.focus in {'revenue', 'profitability'}:
+                # A later-filed document can mention an older fiscal year.
+                # Exclude year-explicit historical claims unless requested.
+                candidates = filter_period_aligned_candidates(
+                    candidates, request.focus, baseline['period_end'], request.question
+                )
+                if not candidates:
+                    raise GateError('no_period_aligned_quote_candidate')
+            if request.focus in {'revenue', 'profitability'}:
+                # Multiple quote candidates can originate from one SEC passage.
+                # Offer at most one per passage so the model cannot mistakenly
+                # choose several different IDs that cite the same passage.
+                # The source, duplicate, and quote-integrity gates stay active.
+                candidates = one_candidate_per_passage(candidates)
             ep = {**common, 'candidates': candidates}
             ei = (
                 'Your role is FilingEvidence. Select one to three relevant candidate_ids. '
-                'Each ID must be copied exactly from candidates; use different passage_ids. '
+                'Each ID must be copied exactly from candidates; choose at most one ID per passage_id. '
+                'It is acceptable to return just one candidate_id. Never repeat an ID. '
                 'Do not create new quotes or provide source text in your answer. '
                 'Select claims that relate to the question and the disclosed period. '
+                'For revenue, prefer historical net sales or reported revenue '
+                'disclosures over hypothetical revenue risks. For operating profitability, '
+                'prefer operating income or operating expense disclosures; gross margin '
+                'alone is not operating margin. If only risks exist, do not invent results. '
                 'Return only JSON that matches the schema.'
             )
             selected = self.validated_role(
@@ -172,30 +240,64 @@ class ResearchRunner:
 
             allowed = {fact['key'] for fact in baseline['facts']}
             selected_ids = {q.passage_id for q in selected.quotes}
-            fp = {**common, 'facts': baseline['facts'],
-                  'quotes': selected.model_dump()['quotes'], 'issues': baseline['issues']}
+            # Fundamental sees metric names but not fact values, accession numbers,
+            # or separate date fields. Selected quotations and the question may still
+            # contain digits, so the strict output validation remains essential.
+            fp = qualitative_fundamental_payload(
+                request.question, request.focus, baseline['facts'], selected
+            )
             fi = (
-                'Your role is Fundamental. Provide one to four short, qualitative observations. '
+                'Your role is Fundamental. Prefer ONE short, qualitative observation '
+                'supported by the strongest relevant selected quote; at most four are permitted. '
+                'Never rewrite masked numbers as words, compare masked proportions, '
+                'or describe historical customer and geographic shares as current-period facts. '
                 f'Valid metric_key values are exactly: {sorted(allowed)}. '
                 f'Valid passage_ids are exactly: {sorted(selected_ids)}. '
-                'Every interpretation must be directly supported by its cited exact quote. '
-                'A disclosed risk is not an observed outcome. Do not invent growth, '
+                'For Revenue and Profitability, input quote text is a NUMBER-MASKED reading view '
+                'of an already verified original SEC quote. The Quality role independently sees '
+                'the original exact source; never infer masked amounts or dates. '
+                'Every interpretation must be directly supported by the actual source quote. '
+                'Do not claim a disclosed risk has already occurred. Do not invent growth, '
                 'causation, manufacturing costs, trends, peer comparisons, or new events. '
-                'DO NOT include any digits (0-9), dollar signs, percent signs or currency symbols '
-                'in an interpretation; code separately renders all financial numbers. '
-                'Use no unsupported details, dates or quantities. '
-                'A concise statement closely paraphrasing the evidence is preferred. '
-                'You may cover only the metric supported by the chosen quote; '
-                'the report prints other verified facts separately. '
+                'DO NOT include digits (0-9), financial amounts, dates, dollar signs, '
+                'percent signs or currency symbols in the interpretation; '
+                'the program separately renders all financial numbers. '
+                'Do not treat gross margin as operating income or operating margin. '
+                'Do not infer that a computed financial ratio is discussed by the filing. '
+                'Write a concise, evidence-supported qualitative sentence without numeric claims. '
+                'Choose the metric_key that the quote actually discusses; '
+                'do not force an interpretation for every available metric. '
+                'If the question requests reported revenue but the quotes only describe '
+                'hypothetical risks, do not characterize those risks as reported results. '
+                'Numerical facts are rendered separately by the program; their durations '
+                'may not be verified by the supplied lineage. '
                 'Return JSON only, with the specified fields and no extra fields.'
             )
+            fi += ("\nSTRICT OUTPUT FORMAT:\n"
+                   '{"observations":[{"metric_key":"<allowed metric key>",'
+                   '"passage_ids":["<valid passage ID>"],'
+                   '"interpretation":"<supported qualitative sentence>"}]}\n'
+                   "Replace all placeholders with actual allowed values. "
+                   "Prefer exactly ONE observation. "
+                   "Use only metric keys and passage IDs supplied in the input. "
+                   "Do not add confidence, explanation, citations, or other fields. "
+                   "Interpretation must contain NO digits, dates, amounts, "
+                   "percentages, or currency symbols. "
+                   "Do not copy numerical statements from the question or SEC quotes. "
+                   "Do not make unsupported claims merely to complete the JSON. "
+                   "Return valid JSON only, without markdown.")
             draft = self.validated_role(
                 ident, 'Fundamental', FundamentalDraft, fp, fi, usage,
                 lambda raw: validate_draft(raw, baseline['facts'], selected),
             )
             observations = [{'id': f'obs_{i+1}', **ob.model_dump()}
                             for i, ob in enumerate(draft.observations)]
-            qp = {**fp, 'observations': observations}
+            # Quality sees the original deterministic facts, filing dates and issues.
+            # The model does not get to change these facts or its approval rules.
+            qp = {**common, 'focus': request.focus, 'facts': baseline['facts'],
+                  'quotes': selected.model_dump()['quotes'],
+                  'issues': baseline['issues'], 'observations': observations,
+                  'period_basis': baseline.get('period_basis', {})}
             qi = (
                 'Your role is Quality. Assess whether EVERY observation is directly supported '
                 'by its cited exact quote and fits the selected-period research scope. '
@@ -204,6 +306,12 @@ class ResearchRunner:
                 'and reason_codes must be ["grounded"]. '
                 'Otherwise, set verdict=reject and use truthful reason_codes. '
                 'Do not interpret disclosure of a possible risk as proof of occurrence. '
+                'Do not claim that a revenue amount is quarter-only when its period start is unverified. '
+                'Reject observations that describe prior-year customer or geographic shares '
+                'as the selected fiscal-period revenue result; distinguish headquarters '
+                'location from shipment destination and do not infer similar proportions. '
+                'The program separately renders numeric facts; do not reject a well-supported '
+                'qualitative observation merely because it does not repeat dollar amounts. '
                 'You share the model provider with the drafting role; review is not independent certification. '
                 'Return JSON only with the specified fields.'
             )
