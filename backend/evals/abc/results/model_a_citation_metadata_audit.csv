@@ -1,0 +1,4 @@
+case_id,actual_form,claimed_form,form_correct,accession_correct,filing_date_correct,semantic_support,page_locator_review
+MU_REVENUE_001,10-Q,10-Q,True,True,True,pending,pending
+MU_INVENTORY_002,10-K,10-K,True,True,True,pending,not_claimed
+MU_INVENTORY_003,10-K,10-K,True,True,True,pending,not_claimed

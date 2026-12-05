@@ -1,0 +1,13 @@
+case_id,model,status,input_tokens,output_tokens,total_tokens,elapsed_seconds,timing_basis,reused
+MU_REVENUE_001,model_a,generated,2599,66,2665,2.064,v2_local_execution,False
+MU_REVENUE_001,model_b,gates_passed,620,72,692,1.828,v2_local_execution,False
+MU_REVENUE_001,model_c,completed,2282,111,2393,5.576,historical_model_c_job_lifecycle,True
+MU_INVENTORY_002,model_a,generated,576,80,656,1.78,v2_local_execution,False
+MU_INVENTORY_002,model_b,refused,0,0,0,0.0,v2_local_execution,False
+MU_INVENTORY_002,model_c,refused,0,0,0,0.086,historical_model_c_job_lifecycle,True
+MU_INVENTORY_003,model_a,generated,588,100,688,1.801,v2_local_execution,False
+MU_INVENTORY_003,model_b,refused,0,0,0,0.0,v2_local_execution,False
+MU_INVENTORY_003,model_c,refused,0,0,0,0.017,historical_model_c_job_lifecycle,True
+MU_CUTOFF_004,model_a,generated,399,40,439,1.025,v2_local_execution,False
+MU_CUTOFF_004,model_b,data_gate_refused,0,0,0,0,v2_local_execution,False
+MU_CUTOFF_004,model_c,refused,0,0,0,0.101,historical_model_c_job_lifecycle,True

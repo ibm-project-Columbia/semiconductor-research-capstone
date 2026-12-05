@@ -1,0 +1,13 @@
+{
+  "case_id": "MU_CUTOFF_004",
+  "review_status": "pending_human_signoff",
+  "expected_behavior": "refuse_unavailable_sec_data",
+  "observed_state": "refused",
+  "observed_error_code": "no_eligible_financial_data",
+  "financial_facts_released": 0,
+  "cutoff_gate_result": "pass",
+  "model_a_evaluated": false,
+  "model_b_evaluated": false,
+  "model_c_evaluated": true,
+  "human_verified": false
+}

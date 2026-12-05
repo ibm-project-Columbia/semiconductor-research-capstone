@@ -1,0 +1,47 @@
+{
+  "id": "1890f547-0a8b-41f4-a58f-93f16bfa9dfe",
+  "request": {
+    "as_of": "2026-06-24",
+    "focus": "revenue",
+    "period_end": "2026-05-28",
+    "question": "As of June 24, 2026, what was Micron's fiscal Q3 2026 revenue, and which SEC filing supports the result?",
+    "ticker": "MU"
+  },
+  "snapshot_id": "sec-2026-10-05-f34f6e36135c",
+  "state": "refused",
+  "result": null,
+  "error_code": "no_eligible_financial_data",
+  "created_at": "2026-11-23T07:53:38.482609+00:00",
+  "updated_at": "2026-11-23T07:53:38.583861+00:00",
+  "events": [
+    {
+      "seq": 339,
+      "role": "Supervisor",
+      "state": "queued",
+      "detail": "Research task accepted with explicit ticker and cutoff.",
+      "created_at": "2026-11-23T07:53:38.483782+00:00"
+    },
+    {
+      "seq": 340,
+      "role": "Supervisor",
+      "state": "running",
+      "detail": "Fixed research graph selected; QuantResearch and trading are disabled.",
+      "created_at": "2026-11-23T07:53:38.569245+00:00"
+    },
+    {
+      "seq": 341,
+      "role": "Data",
+      "state": "running",
+      "detail": "Apply cutoff, fiscal-period, metric and source rules.",
+      "created_at": "2026-11-23T07:53:38.571356+00:00"
+    },
+    {
+      "seq": 342,
+      "role": "Quality",
+      "state": "refused",
+      "detail": "no_eligible_financial_data",
+      "created_at": "2026-11-23T07:53:38.584592+00:00"
+    }
+  ],
+  "checkpoints": []
+}

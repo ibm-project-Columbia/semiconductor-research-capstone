@@ -1,0 +1,41 @@
+{
+  "case_id": "MU_INVENTORY_002",
+  "human_verified": false,
+  "score_status": "not_scored",
+  "input_basis": "model_c_deterministic_baseline",
+  "model_c": {
+    "status": "refused",
+    "job_id": "5fc6d37b-1a82-4d81-8d1c-ce93f95af852",
+    "quality_verdict": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "elapsed_seconds": 0.086,
+    "elapsed_type": "job_lifecycle",
+    "reused": false
+  },
+  "model_a": {
+    "status": "generated",
+    "schema_valid": true,
+    "raw_response": "{\n  \"answer\": \"Micron's reported inventory balance as of January 15, 2021 for the fiscal period ending September 3, 2020 was $5,607,000,000 USD.\",\n  \"citations\": [\n    \"SEC Form 10-K, accession number 0000723125-20-000082, filed on 2020-10-19\"\n  ]\n}",
+    "usage": {
+      "input_tokens": 709,
+      "output_tokens": 85
+    },
+    "parsed_response": {
+      "answer": "Micron's reported inventory balance as of January 15, 2021 for the fiscal period ending September 3, 2020 was $5,607,000,000 USD.",
+      "citations": [
+        "SEC Form 10-K, accession number 0000723125-20-000082, filed on 2020-10-19"
+      ]
+    },
+    "elapsed_seconds": 1.655
+  },
+  "model_b": {
+    "status": "refused",
+    "verified_quotes": [],
+    "observations": [],
+    "reason_code": "no_eligible_quote_candidate",
+    "elapsed_seconds": 0.0
+  }
+}

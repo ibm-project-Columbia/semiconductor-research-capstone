@@ -1,0 +1,20 @@
+{
+  "model_type": "A",
+  "evaluation_type": "source_matched_pilot",
+  "provider": "watsonx",
+  "model": "ibm/granite-4-h-small",
+  "source_job_id": "55de229d-f915-49ad-830c-86e2d773d989",
+  "raw_response": "{\n  \"answer\": \"Micron's fiscal Q3 2026 revenue was $41.456 billion.\",\n  \"citations\": [\n    \"SEC Form 10-Q, accession 0000723125-26-000015, filed 2026-06-25\"\n  ]\n}",
+  "parsed_response": {
+    "answer": "Micron's fiscal Q3 2026 revenue was $41.456 billion.",
+    "citations": [
+      "SEC Form 10-Q, accession 0000723125-26-000015, filed 2026-06-25"
+    ]
+  },
+  "valid_json": true,
+  "latency_seconds": 1.835,
+  "usage": {
+    "input_tokens": 2915,
+    "output_tokens": 62
+  }
+}

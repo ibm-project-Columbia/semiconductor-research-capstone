@@ -1,0 +1,24 @@
+{
+  "case_id": "MU_INVENTORY_003",
+  "review_status": "pending_human_signoff",
+  "expected_inventory": 5607000000.0,
+  "expected_accession": "0000723125-20-000082",
+  "verified_filing_form": "10-K",
+  "verified_filing_date": "2020-10-19",
+  "model_a": {
+    "numeric_match": true,
+    "accession_match": true,
+    "filing_form_match": false,
+    "citation_metadata_issue": "incorrect_filing_form"
+  },
+  "model_b": {
+    "status": "refused",
+    "reason": "no_eligible_quote_candidate"
+  },
+  "model_c": {
+    "status": "refused",
+    "reason": "no_eligible_narrative_evidence",
+    "brief_kind": "facts_only"
+  },
+  "human_verified": false
+}

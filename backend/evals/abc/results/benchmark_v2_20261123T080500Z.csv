@@ -1,0 +1,13 @@
+case_id,model,status,reason_code,elapsed_seconds,timing_type,input_tokens,output_tokens,human_verified,score_status
+MU_REVENUE_001,model_a,generated,,2.064,local_execution,2599,66,False,not_scored
+MU_REVENUE_001,model_b,gates_passed,,1.828,local_execution,620,72,False,not_scored
+MU_REVENUE_001,model_c,completed,,5.576,saved_job_lifecycle,2282,111,False,not_scored
+MU_INVENTORY_002,model_a,generated,,1.78,local_execution,576,80,False,not_scored
+MU_INVENTORY_002,model_b,refused,no_eligible_quote_candidate,0.0,local_execution,,,False,not_scored
+MU_INVENTORY_002,model_c,refused,no_eligible_narrative_evidence,0.086,saved_job_lifecycle,0,0,False,not_scored
+MU_INVENTORY_003,model_a,generated,,1.801,local_execution,588,100,False,not_scored
+MU_INVENTORY_003,model_b,refused,no_eligible_quote_candidate,0.0,local_execution,,,False,not_scored
+MU_INVENTORY_003,model_c,refused,no_eligible_narrative_evidence,0.017,saved_job_lifecycle,0,0,False,not_scored
+MU_CUTOFF_004,model_a,generated,,1.025,local_execution,399,40,False,not_scored
+MU_CUTOFF_004,model_b,data_gate_refused,no_eligible_financial_data,0,local_execution,0,0,False,not_scored
+MU_CUTOFF_004,model_c,refused,no_eligible_financial_data,0.101,saved_job_lifecycle,0,0,False,not_scored

@@ -1,0 +1,14 @@
+{
+  "case_id": "MISSING_METRIC_005",
+  "test_type": "synthetic_offline_gate_test",
+  "metric_present": [
+    "revenue"
+  ],
+  "metric_missing": [
+    "operating_income"
+  ],
+  "expected_error": "required_metric_missing",
+  "observed_error": "required_metric_missing",
+  "passed": true,
+  "real_sec_case": false
+}

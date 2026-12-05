@@ -1,0 +1,14 @@
+{
+  "case_id": "MU_REVENUE_001",
+  "review_status": "pending_human_signoff",
+  "numerical_accuracy": "pass",
+  "revenue_value": 41456000000,
+  "revenue_period": "2026-02-27 to 2026-05-28",
+  "revenue_source_verified": true,
+  "citation_existence": "pass",
+  "qualitative_claim": "Significant revenue exposure to data center end market",
+  "qualitative_source_type": "Risk Factors disclosure",
+  "qualitative_semantic_review": "needs_period_scope_review",
+  "review_note": "The SEC risk disclosure mentions 2025 customer concentration and data center end-market concentration. It does not independently establish the exact Q3 2026 data center revenue share.",
+  "human_verified": false
+}

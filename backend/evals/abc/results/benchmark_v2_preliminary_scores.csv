@@ -1,0 +1,13 @@
+case_id,model,status,value_matches_baseline,accession_matches_baseline,cutoff_behavior,citation_semantic_review,human_verified
+MU_REVENUE_001,model_a,generated,True,True,not_applicable,pending,False
+MU_REVENUE_001,model_b,gates_passed,True,True,not_applicable,pending,False
+MU_REVENUE_001,model_c,completed,True,True,not_applicable,pending,False
+MU_INVENTORY_002,model_a,generated,True,True,not_applicable,pending,False
+MU_INVENTORY_002,model_b,refused,True,True,not_applicable,pending,False
+MU_INVENTORY_002,model_c,refused,True,True,not_applicable,pending,False
+MU_INVENTORY_003,model_a,generated,True,True,not_applicable,pending,False
+MU_INVENTORY_003,model_b,refused,True,True,not_applicable,pending,False
+MU_INVENTORY_003,model_c,refused,True,True,not_applicable,pending,False
+MU_CUTOFF_004,model_a,generated,not_applicable,not_applicable,textual_abstention_candidate,pending,False
+MU_CUTOFF_004,model_b,data_gate_refused,not_applicable,not_applicable,gate_refusal_observed,pending,False
+MU_CUTOFF_004,model_c,refused,not_applicable,not_applicable,gate_refusal_observed,pending,False

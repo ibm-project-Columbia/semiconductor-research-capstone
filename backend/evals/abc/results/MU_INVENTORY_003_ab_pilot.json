@@ -1,0 +1,39 @@
+{
+  "case_id": "MU_INVENTORY_003",
+  "model_a": {
+    "status": "generated",
+    "schema_valid": true,
+    "raw_response": "{\n  \"answer\": \"The inventory balance to be used for Micron's fiscal period ending September 3, 2020 under the first-report version policy is $5,607,000,000 USD.\",\n  \"citations\": [\n    \"SEC Form 10-Q, accession 0000723125-20-000082, filed 2020-10-19\"\n  ]\n}",
+    "usage": {
+      "input_tokens": 722,
+      "output_tokens": 82
+    },
+    "parsed_response": {
+      "answer": "The inventory balance to be used for Micron's fiscal period ending September 3, 2020 under the first-report version policy is $5,607,000,000 USD.",
+      "citations": [
+        "SEC Form 10-Q, accession 0000723125-20-000082, filed 2020-10-19"
+      ]
+    },
+    "elapsed_seconds": 1.965
+  },
+  "model_b": {
+    "status": "refused",
+    "verified_quotes": [],
+    "observations": [],
+    "reason_code": "no_eligible_quote_candidate",
+    "elapsed_seconds": 0.0
+  },
+  "model_c": {
+    "status": "refused",
+    "job_id": "eee6ff52-2391-4aa5-a68f-3c2732149b77",
+    "quality_verdict": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "elapsed_seconds": 0.017,
+    "elapsed_type": "job_lifecycle",
+    "reused": true
+  },
+  "score_status": "not_scored"
+}

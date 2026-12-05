@@ -1,0 +1,15 @@
+{
+  "model_type": "A",
+  "evaluation_type": "source_matched_pilot",
+  "provider": "watsonx",
+  "model": "ibm/granite-4-h-small",
+  "source_job_id": "55de229d-f915-49ad-830c-86e2d773d989",
+  "raw_response": "{\"answer\":\"Micron's fiscal Q3 2026 revenue was $41,456,000,000 USD.\", \"citations\":[\"accession\":\"0000723125-26-000015\",\"filed\":\"2026-06-25\",\"url\":\"https://cdn.yahoofinance.com/prod/sec-filings/0000723125/000072312526000015/mu-20260528.htm\",\"locator\":\"char_140000_145000\"]}",
+  "parsed_response": null,
+  "valid_json": false,
+  "latency_seconds": 2.882,
+  "usage": {
+    "input_tokens": 2804,
+    "output_tokens": 98
+  }
+}

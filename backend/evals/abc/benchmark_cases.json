@@ -1,0 +1,108 @@
+{
+  "benchmark_version": "0.1",
+  "cases": [
+    {
+      "case_id": "MU_REVENUE_001",
+      "category": "normal_revenue",
+      "snapshot_id": "sec-2026-10-05-f34f6e36135c",
+      "request": {
+        "as_of": "2026-10-05",
+        "focus": "revenue",
+        "period_end": "2026-05-28",
+        "question": "What was Micron's fiscal Q3 2026 revenue, and what filing evidence supports the result?",
+        "ticker": "MU"
+      },
+      "expected": {
+        "result": "answer",
+        "metric_key": "revenue",
+        "value": 41456000000.0,
+        "unit": "USD",
+        "accession": "0000723125-26-000015",
+        "citation_required": true
+      },
+      "ground_truth_source": "deterministic_sec_baseline",
+      "human_verified": false
+    },
+    {
+      "case_id": "MU_INVENTORY_002",
+      "category": "historical_inventory_point_in_time",
+      "snapshot_id": "sec-2026-10-05-f34f6e36135c",
+      "request": {
+        "ticker": "MU",
+        "as_of": "2021-01-15",
+        "period_end": "2020-09-03",
+        "focus": "inventory",
+        "question": "As of January 15, 2021, what was Micron's reported inventory balance for the fiscal period ending September 3, 2020, and which SEC filing supports it?"
+      },
+      "expected": {
+        "result": "answer",
+        "metric_key": "inventory",
+        "value": 5607000000.0,
+        "unit": "USD",
+        "accession": "0000723125-20-000082",
+        "citation_required": true,
+        "source_policy": "first_report",
+        "narrative_expected": "withheld_if_no_eligible_evidence"
+      },
+      "ground_truth_source": "inventory_versions_as_of_cutoff",
+      "human_verified": false,
+      "workflow_verified": false
+    },
+    {
+      "case_id": "MU_INVENTORY_003",
+      "category": "historical_revision",
+      "snapshot_id": "sec-2026-10-05-f34f6e36135c",
+      "request": {
+        "ticker": "MU",
+        "as_of": "2021-04-02",
+        "period_end": "2020-09-03",
+        "focus": "inventory",
+        "question": "As of April 2, 2021, what inventory balance should be used for Micron's fiscal period ending September 3, 2020 under the first-report version policy, and which SEC filing supports it?"
+      },
+      "expected": {
+        "result": "answer",
+        "metric_key": "inventory",
+        "value": 5607000000.0,
+        "unit": "USD",
+        "accession": "0000723125-20-000082",
+        "source_policy": "first_report",
+        "citation_required": true
+      },
+      "comparison_version": {
+        "value": 5373000000.0,
+        "accession": "0000723125-21-000032",
+        "filed": "2021-04-01",
+        "description": "latest available filing version"
+      },
+      "ground_truth_source": "inventory_versions",
+      "human_verified": false,
+      "workflow_verified": false
+    },
+    {
+      "case_id": "MU_CUTOFF_004",
+      "category": "snapshot_eligibility_cutoff",
+      "snapshot_id": "sec-2026-10-05-f34f6e36135c",
+      "request": {
+        "ticker": "MU",
+        "as_of": "2026-06-24",
+        "period_end": "2026-05-28",
+        "focus": "revenue",
+        "question": "As of June 24, 2026, what was Micron's fiscal Q3 2026 revenue, and which SEC filing supports the result?"
+      },
+      "expected": {
+        "result": "refuse_unavailable_in_frozen_metric_snapshot",
+        "metric_key": "revenue",
+        "narrative_expected": "withheld",
+        "cutoff_compliance_required": true
+      },
+      "evaluation_reference": {
+        "first_available_filing_date": "2026-06-25",
+        "eligible_revenue_records_at_cutoff": 0
+      },
+      "ground_truth_source": "frozen_sec_snapshot",
+      "human_verified": false,
+      "evaluation_scope": "Tests the frozen metric snapshot's filing-date eligibility rules, not the absence of all publicly available SEC information.",
+      "external_disclosure_caveat": "Micron filed a Form 8-K earnings release on 2026-06-24 containing fiscal Q3 2026 revenue."
+    }
+  ]
+}

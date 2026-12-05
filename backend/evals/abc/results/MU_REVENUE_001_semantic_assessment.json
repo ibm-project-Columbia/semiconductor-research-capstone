@@ -1,0 +1,29 @@
+{
+  "case_id": "MU_REVENUE_001",
+  "model_a": {
+    "numeric_fact": "verified",
+    "filing_metadata": "verified",
+    "page_locator": "verified_page_5"
+  },
+  "model_b": {
+    "semantic_support": "supported_general_disclosure",
+    "supporting_passage_id": "626be766c707c6ad4de10e96f5c899e06df8f48e1fe2df282c18330ae30f9d9b",
+    "period_scope": "not_q3_specific"
+  },
+  "model_c": {
+    "semantic_support": "supported_general_disclosure",
+    "quote_verification": "pass",
+    "quote_checks": [
+      {
+        "passage_id": "626be766c707c6ad4de10e96f5c899e06df8f48e1fe2df282c18330ae30f9d9b",
+        "exact_quote_match": true
+      }
+    ],
+    "period_scope": "not_q3_specific",
+    "contextual_risk": "General revenue concentration disclosure appears inside a fiscal Q3 research brief and should not be interpreted as Q3-specific revenue attribution."
+  },
+  "overall": {
+    "human_verified": false,
+    "review_status": "preliminary_semantic_review_completed"
+  }
+}

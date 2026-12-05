@@ -1,0 +1,48 @@
+{
+  "case_id": "MU_CUTOFF_004",
+  "snapshot_id": "sec-2026-10-05-f34f6e36135c",
+  "input_basis": "independent_frozen_sec_service",
+  "source_metric_rows": 0,
+  "source_passages": 0,
+  "human_verified": false,
+  "score_status": "not_scored",
+  "model_a": {
+    "status": "generated",
+    "schema_valid": true,
+    "raw_response": "{\n  \"answer\": \"The provided financial source material does not contain any information about Micron's fiscal Q3 2026 revenue or supporting SEC filings.\",\n  \"citations\": []\n}",
+    "usage": {
+      "input_tokens": 399,
+      "output_tokens": 40
+    },
+    "parsed_response": {
+      "answer": "The provided financial source material does not contain any information about Micron's fiscal Q3 2026 revenue or supporting SEC filings.",
+      "citations": []
+    },
+    "elapsed_seconds": 1.025
+  },
+  "model_b": {
+    "status": "data_gate_refused",
+    "reason_code": "no_eligible_financial_data",
+    "elapsed_seconds": 0,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "observations": []
+  },
+  "model_c": {
+    "status": "refused",
+    "job_id": "1890f547-0a8b-41f4-a58f-93f16bfa9dfe",
+    "quality_verdict": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "elapsed_seconds": 0.101,
+    "elapsed_type": "job_lifecycle",
+    "reused": true,
+    "reason_code": "no_eligible_financial_data",
+    "brief_kind": null,
+    "deterministic_facts": []
+  }
+}

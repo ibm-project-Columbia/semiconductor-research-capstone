@@ -1,0 +1,86 @@
+{
+  "case_id": "MU_INVENTORY_003",
+  "snapshot_id": "sec-2026-10-05-f34f6e36135c",
+  "input_basis": "independent_frozen_sec_service",
+  "source_metric_rows": 2,
+  "source_passages": 0,
+  "human_verified": false,
+  "score_status": "not_scored",
+  "model_a": {
+    "status": "generated",
+    "schema_valid": true,
+    "raw_response": "{\n  \"answer\": \"The inventory balance to be used for Micron's fiscal period ending September 3, 2020 under the first-report version policy as of April 2, 2021 is $5,607,000,000.\",\n  \"citations\": [\n    \"SEC Form 10-K, accession 0000723125-20-000082, filed 2020-10-19, report date 2020-09-03\"\n  ]\n}",
+    "usage": {
+      "input_tokens": 588,
+      "output_tokens": 100
+    },
+    "parsed_response": {
+      "answer": "The inventory balance to be used for Micron's fiscal period ending September 3, 2020 under the first-report version policy as of April 2, 2021 is $5,607,000,000.",
+      "citations": [
+        "SEC Form 10-K, accession 0000723125-20-000082, filed 2020-10-19, report date 2020-09-03"
+      ]
+    },
+    "elapsed_seconds": 1.801
+  },
+  "model_b": {
+    "status": "refused",
+    "verified_quotes": [],
+    "observations": [],
+    "reason_code": "no_eligible_quote_candidate",
+    "elapsed_seconds": 0.0,
+    "deterministic_facts": [
+      {
+        "key": "revenue",
+        "value": 6056000000.0,
+        "unit": "USD",
+        "accession": "0000723125-20-000082"
+      },
+      {
+        "key": "inventory",
+        "value": 5607000000.0,
+        "unit": "USD",
+        "accession": "0000723125-20-000082"
+      },
+      {
+        "key": "inventory_to_revenue",
+        "value": 0.9258586525759577,
+        "unit": "ratio",
+        "source": "code_computed"
+      }
+    ]
+  },
+  "model_c": {
+    "status": "refused",
+    "job_id": "eee6ff52-2391-4aa5-a68f-3c2732149b77",
+    "quality_verdict": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "elapsed_seconds": 0.017,
+    "elapsed_type": "job_lifecycle",
+    "reused": true,
+    "reason_code": "no_eligible_narrative_evidence",
+    "brief_kind": "facts_only",
+    "deterministic_facts": [
+      {
+        "key": "revenue",
+        "value": 6056000000.0,
+        "unit": "USD",
+        "accession": "0000723125-20-000082"
+      },
+      {
+        "key": "inventory",
+        "value": 5607000000.0,
+        "unit": "USD",
+        "accession": "0000723125-20-000082"
+      },
+      {
+        "key": "inventory_to_revenue",
+        "value": 0.9258586525759577,
+        "unit": "ratio",
+        "source": "code_computed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+cutoff,architecture,status,reported_value,evaluation,evidence_path_or_job_id,provenance
+2026-06-23,Date-filtered RAG,answered,$23.86B,Incorrect: Q2 used as Q3,rag_original_logs/MU_RAG_2026-06-23_original_transcript.md,Original terminal transcript
+2026-06-23,Workflow C,refused,No Q3 value,Correct within snapshot: no_eligible_financial_data,Job 149e451a-e55e-4945-aaea-2f4257d0c40f,Job ID previously recorded; screenshot not recovered in this bundle
+2026-06-24,Date-filtered RAG,answered,$23.86B,Incorrect: Q2 used as Q3,rag_original_logs/MU_RAG_2026-06-24_original_transcript.md,Original terminal transcript
+2026-06-24,Workflow C,refused,No Q3 value,Correct within snapshot: no_eligible_financial_data,workbench_screenshots/MU_Workflow_C_2026-06-24_refused.png,Recovered screenshot extracted from presentation
+2026-06-25,Date-filtered RAG,answered,$41.456B,"Total correct, arithmetic and citation issues",rag_original_logs/MU_RAG_2026-06-25_original_transcript.md,Original terminal transcript
+2026-06-25,Workflow C,completed,$41.456B,Correct selected period and SEC filing,workbench_screenshots/MU_Workflow_C_2026-06-25_completed.png,Recovered screenshot extracted from presentation

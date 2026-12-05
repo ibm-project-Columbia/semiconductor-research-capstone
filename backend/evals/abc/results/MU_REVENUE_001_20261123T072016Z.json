@@ -1,0 +1,66 @@
+{
+  "case_id": "MU_REVENUE_001",
+  "human_verified": false,
+  "score_status": "not_scored",
+  "input_basis": "model_c_deterministic_baseline",
+  "model_c": {
+    "status": "completed",
+    "job_id": "55de229d-f915-49ad-830c-86e2d773d989",
+    "quality_verdict": "approve",
+    "usage": {
+      "input_tokens": 2282,
+      "output_tokens": 111
+    },
+    "elapsed_seconds": 5.576,
+    "elapsed_type": "job_lifecycle",
+    "reused": true
+  },
+  "model_a": {
+    "status": "generated",
+    "schema_valid": true,
+    "raw_response": "{\n  \"answer\": \"Micron's fiscal Q3 2026 revenue was $41.456 billion.\",\n  \"citations\": [\n    \"SEC Form 10-Q, accession 0000723125-26-000015, filed 2026-06-25\"\n  ]\n}",
+    "usage": {
+      "input_tokens": 2915,
+      "output_tokens": 62
+    },
+    "parsed_response": {
+      "answer": "Micron's fiscal Q3 2026 revenue was $41.456 billion.",
+      "citations": [
+        "SEC Form 10-Q, accession 0000723125-26-000015, filed 2026-06-25"
+      ]
+    },
+    "elapsed_seconds": 1.958
+  },
+  "model_b": {
+    "status": "gates_passed",
+    "verified_quotes": [
+      {
+        "passage_id": "626be766c707c6ad4de10e96f5c899e06df8f48e1fe2df282c18330ae30f9d9b",
+        "quote": "Among our end markets, approximately one-half of our total revenue was concentrated in the data center end market."
+      },
+      {
+        "passage_id": "9aea1c43c1249620ad318ca2ff0accd5cb4fe6f6e34bb41bc9c6a82cebef3bab",
+        "quote": "Such long lead times increase the risk of excess inventory or loss of sales in the event our forecasts vary substantially from actual demand."
+      },
+      {
+        "passage_id": "b2eaaf0da901b248445c013ce58bf17a5b150d6a027565fbf87175d2c46b1ba1",
+        "quote": "• compliance with U."
+      }
+    ],
+    "observations": [
+      {
+        "metric_key": "revenue",
+        "passage_ids": [
+          "626be766c707c6ad4de10e96f5c899e06df8f48e1fe2df282c18330ae30f9d9b"
+        ],
+        "interpretation": "Micron reported that a substantial portion of its total revenue was derived from the data center end market."
+      }
+    ],
+    "raw_response": "{\"observations\":[{\"metric_key\":\"revenue\",\"passage_ids\":[\"626be766c707c6ad4de10e96f5c899e06df8f48e1fe2df282c18330ae30f9d9b\"],\"interpretation\":\"Micron reported that a substantial portion of its total revenue was derived from the data center end market.\"}]}",
+    "usage": {
+      "input_tokens": 620,
+      "output_tokens": 79
+    },
+    "elapsed_seconds": 2.674
+  }
+}

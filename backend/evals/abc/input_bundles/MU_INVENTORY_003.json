@@ -1,0 +1,125 @@
+{
+  "case_id": "MU_INVENTORY_003",
+  "snapshot_id": "sec-2026-10-05-f34f6e36135c",
+  "request": {
+    "ticker": "MU",
+    "as_of": "2021-04-02",
+    "period_end": "2020-09-03",
+    "focus": "inventory",
+    "question": "As of April 2, 2021, what inventory balance should be used for Micron's fiscal period ending September 3, 2020 under the first-report version policy, and which SEC filing supports it?"
+  },
+  "source_material": {
+    "ticker": "MU",
+    "as_of": "2021-04-02",
+    "period_end": "2020-09-03",
+    "focus": "inventory",
+    "question": "As of April 2, 2021, what inventory balance should be used for Micron's fiscal period ending September 3, 2020 under the first-report version policy, and which SEC filing supports it?",
+    "required_metrics": [
+      "revenue",
+      "inventory"
+    ],
+    "source_metric_rows": [
+      {
+        "metric": "inventory",
+        "value": 5607000000.0,
+        "period_end": "2020-09-03",
+        "filed": "2020-10-19",
+        "accession": "0000723125-20-000082"
+      },
+      {
+        "metric": "revenue",
+        "value": 6056000000.0,
+        "period_end": "2020-09-03",
+        "filed": "2020-10-19",
+        "accession": "0000723125-20-000082"
+      }
+    ],
+    "filing_metadata": [
+      {
+        "accession": "0000723125-20-000082",
+        "form": "10-K",
+        "filed": "2020-10-19",
+        "report_date": "2020-09-03",
+        "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312520000082/mu-20200903.htm"
+      }
+    ],
+    "passages": [],
+    "evidence_citations": [],
+    "evidence_error": null
+  },
+  "gated_baseline": {
+    "ticker": "MU",
+    "as_of": "2021-04-02",
+    "period_end": "2020-09-03",
+    "facts": [
+      {
+        "key": "revenue",
+        "value": 6056000000.0,
+        "unit": "USD",
+        "accession": "0000723125-20-000082"
+      },
+      {
+        "key": "inventory",
+        "value": 5607000000.0,
+        "unit": "USD",
+        "accession": "0000723125-20-000082"
+      },
+      {
+        "key": "inventory_to_revenue",
+        "value": 0.9258586525759577,
+        "unit": "ratio",
+        "source": "code_computed"
+      }
+    ],
+    "period_basis": {},
+    "coverage": {
+      "ticker": "MU",
+      "denominator_basis": "Observed original 10-K/10-Q fiscal periods filed by cutoff, not all future periods",
+      "periods": [
+        "2020-02-27",
+        "2020-05-28",
+        "2020-09-03",
+        "2020-12-03",
+        "2021-03-04"
+      ],
+      "expected_periods": 5,
+      "coverage": {
+        "revenue": 5,
+        "inventory": 5,
+        "operating_income": 5,
+        "operating_cash_flow": 5,
+        "capex_strict": 5
+      }
+    },
+    "issues": [],
+    "citations": [
+      {
+        "accession": "0000723125-20-000082",
+        "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312520000082/mu-20200903.htm",
+        "filed": "2020-10-19",
+        "locator": ""
+      },
+      {
+        "accession": "0000723125-20-000067",
+        "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312520000067/mu-20200528.htm",
+        "filed": "2020-06-29",
+        "locator": "Prior cumulative dependency"
+      }
+    ],
+    "evidence": {
+      "status": "no_data",
+      "data": {
+        "passages": [],
+        "ranking": "eligible filing date descending; no global future statistics",
+        "commercial_rights_verified": false
+      },
+      "citations": []
+    },
+    "version_policy": "first_report",
+    "evidence_scope": "selected fiscal-period source filings only"
+  },
+  "data_gate": {
+    "status": "passed",
+    "reason": null
+  }
+}

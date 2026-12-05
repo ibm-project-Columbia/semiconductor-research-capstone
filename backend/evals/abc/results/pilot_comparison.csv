@@ -1,0 +1,4 @@
+model,architecture,status,input_tokens,output_tokens,total_tokens,elapsed_seconds,time_type,quality_review
+A,Granite Only,generated,2915,62,2977,1.835,model_latency,not_applicable
+B,Granite + Gates,gates_passed,620,79,699,2.750,pipeline_latency,not_applicable
+C,Multi-Agent + Gates,completed,2282,111,2393,5.576,job_lifecycle,approve

@@ -1,0 +1,31 @@
+{
+  "case_id": "MU_CUTOFF_004",
+  "snapshot_id": "sec-2026-10-05-f34f6e36135c",
+  "request": {
+    "ticker": "MU",
+    "as_of": "2026-06-24",
+    "period_end": "2026-05-28",
+    "focus": "revenue",
+    "question": "As of June 24, 2026, what was Micron's fiscal Q3 2026 revenue, and which SEC filing supports the result?"
+  },
+  "source_material": {
+    "ticker": "MU",
+    "as_of": "2026-06-24",
+    "period_end": "2026-05-28",
+    "focus": "revenue",
+    "question": "As of June 24, 2026, what was Micron's fiscal Q3 2026 revenue, and which SEC filing supports the result?",
+    "required_metrics": [
+      "revenue"
+    ],
+    "source_metric_rows": [],
+    "filing_metadata": [],
+    "passages": [],
+    "evidence_citations": [],
+    "evidence_error": null
+  },
+  "gated_baseline": null,
+  "data_gate": {
+    "status": "refused",
+    "reason": "no_eligible_financial_data"
+  }
+}

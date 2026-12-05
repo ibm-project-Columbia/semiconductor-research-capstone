@@ -1,0 +1,51 @@
+{
+  "model_type": "B",
+  "evaluation_type": "source_matched_pilot",
+  "source_job_id": "55de229d-f915-49ad-830c-86e2d773d989",
+  "provider": "watsonx",
+  "model": "ibm/granite-4-h-small",
+  "ticker": "MU",
+  "focus": "revenue",
+  "period_end": "2026-05-28",
+  "as_of": "2026-10-05",
+  "status": "gates_passed",
+  "reason_code": null,
+  "observations": [
+    {
+      "metric_key": "revenue",
+      "passage_ids": [
+        "626be766c707c6ad4de10e96f5c899e06df8f48e1fe2df282c18330ae30f9d9b"
+      ],
+      "interpretation": "Micron reported that a substantial portion of its total revenue was derived from the data center end market."
+    }
+  ],
+  "verified_quotes": [
+    {
+      "passage_id": "626be766c707c6ad4de10e96f5c899e06df8f48e1fe2df282c18330ae30f9d9b",
+      "quote": "Among our end markets, approximately one-half of our total revenue was concentrated in the data center end market."
+    },
+    {
+      "passage_id": "9aea1c43c1249620ad318ca2ff0accd5cb4fe6f6e34bb41bc9c6a82cebef3bab",
+      "quote": "Such long lead times increase the risk of excess inventory or loss of sales in the event our forecasts vary substantially from actual demand."
+    },
+    {
+      "passage_id": "b2eaaf0da901b248445c013ce58bf17a5b150d6a027565fbf87175d2c46b1ba1",
+      "quote": "• compliance with U."
+    }
+  ],
+  "deterministic_facts": [
+    {
+      "key": "revenue",
+      "value": 41456000000.0,
+      "unit": "USD",
+      "accession": "0000723125-26-000015"
+    }
+  ],
+  "raw_response": "{\"observations\":[{\"metric_key\":\"revenue\",\"passage_ids\":[\"626be766c707c6ad4de10e96f5c899e06df8f48e1fe2df282c18330ae30f9d9b\"],\"interpretation\":\"Micron reported that a substantial portion of its total revenue was derived from the data center end market.\"}]}",
+  "model_latency_seconds": 2.748,
+  "pipeline_latency_seconds": 2.75,
+  "usage": {
+    "input_tokens": 620,
+    "output_tokens": 79
+  }
+}
